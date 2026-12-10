@@ -15,6 +15,7 @@
 import { Marked, type Tokens } from 'marked';
 import { createHighlighter, type DecorationItem } from 'shiki';
 import { GENERATED_CONTENT } from './generated.ts';
+import { decodeHtmlEntities, slugify } from './slug.ts';
 
 export interface TocItem {
 	depth: number;
@@ -53,44 +54,6 @@ const highlighter = await createHighlighter({
 	themes: ['github-light', 'github-dark'],
 	langs: [...new Set(Object.values(LANGUAGE_MAP))]
 });
-
-// ---------------------------------------------------------------------------
-// slug (svelte.dev site-kit utils.ts 의 slugify 와 동일한 규칙, MIT)
-
-function clean(markdown: string) {
-	return markdown
-		.replace(/(?:^|b)\*\*(.+?)\*\*(?:\b|$)/g, '$1')
-		.replace(/(?:^|b)_(.+?)_(?:\b|$)/g, '$1')
-		.replace(/(?:^|b)\*(.+?)\*(?:\b|$)/g, '$1')
-		.replace(/:_(.*)_ /g, ':$1 ')
-		.replace(/(?:^|b)`(.+?)`(?:\b|$)/g, '$1')
-		.replace(/(?:^|b)~~(.+?)~~(?:\b|$)/g, '$1')
-		.replace(/\[(.+?)\]\(.+?\)/g, '$1')
-		.replace(/\n/g, ' ')
-		.replace(/ {2,}/g, ' ')
-		.trim();
-}
-
-function decodeHtmlEntities(text: string) {
-	return text
-		.replace(/&lt;/g, '<')
-		.replace(/&gt;/g, '>')
-		.replace(/&amp;/g, '&')
-		.replace(/&quot;/g, '"')
-		.replace(/&#x([0-9a-fA-F]+);/g, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)))
-		.replace(/&#(\d+);/g, (_, dec: string) => String.fromCharCode(parseInt(dec, 10)));
-}
-
-export function slugify(str: string) {
-	return decodeHtmlEntities(clean(str).replace(/(’|&rsquo;)/g, "'"))
-		.replace(/<([a-z-]+)>(.*?)<\/\1>/g, '$2')
-		.replace(/[<>]/g, '')
-		.replace(/\.\.\./g, '')
-		.replace(/[^a-zA-Z0-9-$(.):'_]/g, '-')
-		.replace(/-{2,}/g, '-')
-		.replace(/^-/, '')
-		.replace(/-$/, '');
-}
 
 export function escapeHtml(value: string) {
 	return value

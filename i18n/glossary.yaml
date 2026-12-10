@@ -1,0 +1,98 @@
+# 용어집
+#
+# keep:      번역하지 않고 원어 그대로 쓰는 용어
+# translate: 정해진 번역어를 쓰는 용어 (en: ko)
+# 용어를 추가·변경하면 이후 번역(npm run translate)부터 반영됩니다.
+# 이미 번역된 문서는 검수 때 함께 맞춰 주세요.
+
+keep:
+  # Svelte 고유 개념·API
+  - snippet
+  - action
+  - attachment
+  - store
+  - slot
+  - props
+  - adapter
+  - hook
+  - hooks
+  - load
+  - form action
+  - remote function
+  - endpoint
+  # 일반 개발 용어 (원어가 더 통용됨)
+  - SSR
+  - CSR
+  - SPA
+  - SSG
+  - MPA
+  - DOM
+  - API
+  - CLI
+  - CSS
+  - JSON
+  - URL
+  - HTTP
+  - TypeScript
+  - JavaScript
+  - Vite
+
+translate:
+  rune: 룬
+  component: 컴포넌트
+  reactivity: 반응성
+  reactive: 반응형
+  state: 상태
+  derived state: 파생 상태
+  effect: 이펙트
+  template: 템플릿
+  markup: 마크업
+  directive: 지시어
+  binding: 바인딩
+  event handler: 이벤트 핸들러
+  event: 이벤트
+  lifecycle: 생명주기
+  transition: 트랜지션
+  animation: 애니메이션
+  context: 컨텍스트
+  compiler: 컴파일러
+  runtime: 런타임
+  route: 라우트
+  routing: 라우팅
+  router: 라우터
+  layout: 레이아웃
+  page: 페이지
+  navigation: 내비게이션
+  prerender: 사전 렌더링
+  prerendering: 사전 렌더링
+  server-side rendering: 서버 사이드 렌더링
+  client-side rendering: 클라이언트 사이드 렌더링
+  hydration: 하이드레이션
+  hydrate: 하이드레이트
+  deployment: 배포
+  deploy: 배포하다
+  build: 빌드
+  dependency: 의존성
+  property: 속성
+  attribute: 어트리뷰트
+  argument: 인수
+  parameter: 매개변수
+  return value: 반환값
+  callback: 콜백
+  proxy: 프록시
+  deep reactivity: 깊은 반응성
+  fine-grained reactivity: 세밀한 반응성
+  legacy mode: 레거시 모드
+  runes mode: 룬 모드
+  scope: 스코프
+  bundle: 번들
+  bundler: 번들러
+  environment variable: 환경 변수
+  request: 요청
+  response: 응답
+  cookie: 쿠키
+  header: 헤더
+  error boundary: 에러 경계
+  accessibility: 접근성
+  playground: 플레이그라운드
+  tutorial: 튜토리얼

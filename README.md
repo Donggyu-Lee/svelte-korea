@@ -43,10 +43,38 @@ status: draft # draft | reviewed
 ---
 ```
 
+## 번역하기
+
+번역 기준은 [`i18n/style-guide.md`](i18n/style-guide.md)(문체·구조 규칙)와 [`i18n/glossary.yaml`](i18n/glossary.yaml)(용어집)입니다.
+
+### AI 초벌 번역
+
+```sh
+# .env.local 에 ANTHROPIC_API_KEY 설정 필요
+npm run translate -- svelte/02-runes            # 폴더 안의 미번역·원문 변경 문서
+npm run translate -- svelte/02-runes/02-\$state.md --force   # 다시 번역
+npm run translate -- --missing --limit 10       # 미번역 문서 10개
+npm run translate -- --outdated                  # 원문이 바뀐 문서 (바뀐 부분만 갱신)
+npm run translate -- kit --dry-run               # 대상만 확인
+```
+
+- 모델은 `claude-sonnet-5-5` 이고, 스타일 가이드와 용어집을 프롬프트에 넣어 번역합니다.
+- 결과는 `status: draft` 로 저장됩니다. 구조 검증(코드 블록·제목·링크·콜아웃)을 통과해야 저장되고,
+  실패하면 오류를 알려 주고 한 번 더 시도합니다. 그래도 실패하면 `.cache/translate-failed/` 에 출력을 남깁니다.
+- 제목에는 원문 앵커를 유지하기 위해 `{#Original-heading}` 이 자동으로 붙습니다.
+- 원문이 바뀐 문서는 예전 원문(git 이력)과 비교해 바뀐 부분만 고치도록 요청하므로, 검수한 문장이 최대한 보존됩니다.
+
+### 검수
+
+1. 번역문을 원문과 대조해 읽고 고칩니다 (`npm run dev` 로 화면 확인).
+2. `npm run i18n:check` 로 구조 검증을 통과하는지 확인합니다.
+3. 검수를 마친 문서는 frontmatter 의 `status` 를 `reviewed` 로 바꿉니다.
+
 ## 개발
 
 ```sh
 npm install
 npm run dev
 ```
+
 # svelte-korea

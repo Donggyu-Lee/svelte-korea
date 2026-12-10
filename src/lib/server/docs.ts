@@ -51,10 +51,12 @@ const includeFiles = import.meta.glob<string>('/upstream/*/*/.generated/*.md', {
 	eager: true,
 	exhaustive: true
 });
+// exhaustive: .generated/ 같은 점 폴더의 조각 번역본도 포함
 const koFiles = import.meta.glob<string>('/content/ko/**/*.md', {
 	query: '?raw',
 	import: 'default',
-	eager: true
+	eager: true,
+	exhaustive: true
 });
 
 const hashes = manifest.files as Record<string, { hash: string }>;
@@ -73,7 +75,8 @@ function expandIncludes(body: string, file: string): string {
 	return body.replace(INCLUDE, (line, target: string) => {
 		const included = readSource(`${dir}/${target.trim()}`);
 		if (included === undefined) throw new Error(`${file}: ${line} 대상 파일이 없습니다`);
-		return included.replace(/^<!--.*?-->\n*/, '');
+		// 번역본 조각에는 sourceHash 등 frontmatter 가 붙어 있으므로 본문만 넣는다
+		return parseFrontmatter(included).body.replace(/^\s*<!--.*?-->\n*/, '');
 	});
 }
 
