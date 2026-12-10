@@ -7,3 +7,6 @@ bun.lockb
 
 # Miscellaneous
 /static/
+
+# 원문 스냅샷은 포맷하지 않음
+/upstream/

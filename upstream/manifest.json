@@ -1,0 +1,603 @@
+{
+	"sources": {
+		"kit": {
+			"repo": "https://github.com/sveltejs/kit.git",
+			"branch": "main",
+			"commit": "d49f2fcf28fa8c22e0f2b8f737435f3bcd149963",
+			"committedAt": "2026-12-10T00:40:16+08:00"
+		},
+		"svelte": {
+			"repo": "https://github.com/sveltejs/svelte.git",
+			"branch": "main",
+			"commit": "101eb9d8f24012e9c8c9c6362ee25522177f5ce5",
+			"committedAt": "2026-12-09T15:16:33+01:00"
+		}
+	},
+	"files": {
+		"kit/+assets/messages.json": {
+			"hash": "f2a8c717763f"
+		},
+		"kit/10-getting-started/10-introduction.md": {
+			"hash": "1db445cab01e"
+		},
+		"kit/10-getting-started/20-creating-a-project.md": {
+			"hash": "631855410c07"
+		},
+		"kit/10-getting-started/25-project-types.md": {
+			"hash": "d2ddec946443"
+		},
+		"kit/10-getting-started/30-project-structure.md": {
+			"hash": "15390c85aa23"
+		},
+		"kit/10-getting-started/40-web-standards.md": {
+			"hash": "fe10822f3b19"
+		},
+		"kit/10-getting-started/index.md": {
+			"hash": "a48973a05a3a"
+		},
+		"kit/20-core-concepts/10-routing.md": {
+			"hash": "233a786fe028"
+		},
+		"kit/20-core-concepts/20-load.md": {
+			"hash": "fc1e78b18ad2"
+		},
+		"kit/20-core-concepts/30-form-actions.md": {
+			"hash": "eb4c616a3a3c"
+		},
+		"kit/20-core-concepts/40-page-options.md": {
+			"hash": "387f29ba5673"
+		},
+		"kit/20-core-concepts/50-state-management.md": {
+			"hash": "4b7f12559c04"
+		},
+		"kit/20-core-concepts/60-remote-functions.md": {
+			"hash": "af120a347aed"
+		},
+		"kit/20-core-concepts/70-environment-variables.md": {
+			"hash": "c2234d9c59d8"
+		},
+		"kit/20-core-concepts/index.md": {
+			"hash": "caf2ef3e07b7"
+		},
+		"kit/25-build-and-deploy/10-building-your-app.md": {
+			"hash": "f45765574b20"
+		},
+		"kit/25-build-and-deploy/20-adapters.md": {
+			"hash": "5c4c94ae9015"
+		},
+		"kit/25-build-and-deploy/30-adapter-auto.md": {
+			"hash": "4ef083b06d0d"
+		},
+		"kit/25-build-and-deploy/40-adapter-node.md": {
+			"hash": "a346e1948bbe"
+		},
+		"kit/25-build-and-deploy/45-adapter-bun.md": {
+			"hash": "c6aa0eb766c8"
+		},
+		"kit/25-build-and-deploy/50-adapter-static.md": {
+			"hash": "bd02bcb333d0"
+		},
+		"kit/25-build-and-deploy/55-single-page-apps.md": {
+			"hash": "078e9149d83e"
+		},
+		"kit/25-build-and-deploy/60-adapter-cloudflare.md": {
+			"hash": "e66f54306504"
+		},
+		"kit/25-build-and-deploy/70-adapter-cloudflare-workers.md": {
+			"hash": "98dc545524e9"
+		},
+		"kit/25-build-and-deploy/80-adapter-netlify.md": {
+			"hash": "5415ea1521c5"
+		},
+		"kit/25-build-and-deploy/90-adapter-vercel.md": {
+			"hash": "d7b6d3992312"
+		},
+		"kit/25-build-and-deploy/99-writing-adapters.md": {
+			"hash": "a8c7743e559d"
+		},
+		"kit/25-build-and-deploy/index.md": {
+			"hash": "9c0a8eba1017"
+		},
+		"kit/30-advanced/10-advanced-routing.md": {
+			"hash": "b30ca4b36f78"
+		},
+		"kit/30-advanced/20-hooks.md": {
+			"hash": "d73430c4d6f2"
+		},
+		"kit/30-advanced/25-errors.md": {
+			"hash": "44abb1e13a4f"
+		},
+		"kit/30-advanced/30-link-options.md": {
+			"hash": "8c47a372c6aa"
+		},
+		"kit/30-advanced/40-service-workers.md": {
+			"hash": "77cf45120930"
+		},
+		"kit/30-advanced/50-server-only-modules.md": {
+			"hash": "08c0884092e0"
+		},
+		"kit/30-advanced/65-snapshots.md": {
+			"hash": "97caeae560e5"
+		},
+		"kit/30-advanced/67-shallow-routing.md": {
+			"hash": "7a95a948dec8"
+		},
+		"kit/30-advanced/68-observability.md": {
+			"hash": "27f4a2a26793"
+		},
+		"kit/30-advanced/70-packaging.md": {
+			"hash": "4bf90897eef5"
+		},
+		"kit/30-advanced/index.md": {
+			"hash": "9869867a4bf2"
+		},
+		"kit/40-best-practices/03-auth.md": {
+			"hash": "1ec541c9611b"
+		},
+		"kit/40-best-practices/05-performance.md": {
+			"hash": "649bde5036a6"
+		},
+		"kit/40-best-practices/06-icons.md": {
+			"hash": "52d3ca4026b9"
+		},
+		"kit/40-best-practices/07-images.md": {
+			"hash": "b31ed4dd9b6e"
+		},
+		"kit/40-best-practices/10-accessibility.md": {
+			"hash": "e4bb48321fe7"
+		},
+		"kit/40-best-practices/20-seo.md": {
+			"hash": "05e863f45f81"
+		},
+		"kit/40-best-practices/index.md": {
+			"hash": "a145f6371940"
+		},
+		"kit/60-appendix/10-faq.md": {
+			"hash": "9a875f441067"
+		},
+		"kit/60-appendix/20-integrations.md": {
+			"hash": "51db214c3736"
+		},
+		"kit/60-appendix/25-debugging.md": {
+			"hash": "aa61683dc711"
+		},
+		"kit/60-appendix/30-migrating-to-sveltekit-2.md": {
+			"hash": "9ac9f93bc2a4"
+		},
+		"kit/60-appendix/35-migrating-to-sveltekit-3.md": {
+			"hash": "c7d8a98ab106"
+		},
+		"kit/60-appendix/50-additional-resources.md": {
+			"hash": "04502f6f92ed"
+		},
+		"kit/60-appendix/60-glossary.md": {
+			"hash": "658d3048993f"
+		},
+		"kit/60-appendix/index.md": {
+			"hash": "e1fe0c6ccb92"
+		},
+		"kit/98-reference/10-@sveltejs-kit.md": {
+			"hash": "23dd95c23bea"
+		},
+		"kit/98-reference/15-@sveltejs-kit-adapter.md": {
+			"hash": "7a1589082596"
+		},
+		"kit/98-reference/15-@sveltejs-kit-env.md": {
+			"hash": "9a97238e629c"
+		},
+		"kit/98-reference/15-@sveltejs-kit-hooks.md": {
+			"hash": "4bd942800d0c"
+		},
+		"kit/98-reference/15-@sveltejs-kit-node.md": {
+			"hash": "ce730e1a825f"
+		},
+		"kit/98-reference/15-@sveltejs-kit-params.md": {
+			"hash": "8db5c5809806"
+		},
+		"kit/98-reference/15-@sveltejs-kit-vite.md": {
+			"hash": "c6f66f90f513"
+		},
+		"kit/98-reference/19-$app-env.md": {
+			"hash": "8f04a7a0ebfd"
+		},
+		"kit/98-reference/20-$app-env-private.md": {
+			"hash": "cfa44c84b14e"
+		},
+		"kit/98-reference/20-$app-env-public.md": {
+			"hash": "d5069ab13fbf"
+		},
+		"kit/98-reference/20-$app-forms.md": {
+			"hash": "2ecd5876b4d9"
+		},
+		"kit/98-reference/20-$app-manifest.md": {
+			"hash": "b53c59aa0d04"
+		},
+		"kit/98-reference/20-$app-navigation.md": {
+			"hash": "8288812b94d3"
+		},
+		"kit/98-reference/20-$app-paths.md": {
+			"hash": "bcd6a4dd0198"
+		},
+		"kit/98-reference/20-$app-server.md": {
+			"hash": "187dce54da06"
+		},
+		"kit/98-reference/20-$app-service-worker.md": {
+			"hash": "198c636a0e3c"
+		},
+		"kit/98-reference/20-$app-state.md": {
+			"hash": "cce9bd1423db"
+		},
+		"kit/98-reference/20-$app-tsconfig.md": {
+			"hash": "03ec30a3fc3b"
+		},
+		"kit/98-reference/21-$app-tsconfig-service-worker.md": {
+			"hash": "2189a93d897b"
+		},
+		"kit/98-reference/22-$app-types.md": {
+			"hash": "9f11aca2e193"
+		},
+		"kit/98-reference/26-$lib.md": {
+			"hash": "1ec26a191c65"
+		},
+		"kit/98-reference/52-cli.md": {
+			"hash": "61f1dc12d8a0"
+		},
+		"kit/98-reference/54-types.md": {
+			"hash": "c75333a7b429"
+		},
+		"kit/98-reference/index.md": {
+			"hash": "69a4a37281b6"
+		},
+		"kit/99-legacy-reference/10-$service-worker.md": {
+			"hash": "e20b29705d8b"
+		},
+		"kit/99-legacy-reference/20-$app-environment.md": {
+			"hash": "0577868408b1"
+		},
+		"kit/99-legacy-reference/20-$app-stores.md": {
+			"hash": "5f1bc5212d30"
+		},
+		"kit/99-legacy-reference/25-$env-dynamic-private.md": {
+			"hash": "4b877c2b726e"
+		},
+		"kit/99-legacy-reference/25-$env-dynamic-public.md": {
+			"hash": "6ba6a0c89878"
+		},
+		"kit/99-legacy-reference/25-$env-static-private.md": {
+			"hash": "d1eef35d068b"
+		},
+		"kit/99-legacy-reference/25-$env-static-public.md": {
+			"hash": "0d4cedc04920"
+		},
+		"kit/99-legacy-reference/index.md": {
+			"hash": "0f7e20674946"
+		},
+		"kit/index.md": {
+			"hash": "b26d25ee5f13"
+		},
+		"svelte/01-introduction/01-overview.md": {
+			"hash": "0288b5d48fe5"
+		},
+		"svelte/01-introduction/02-getting-started.md": {
+			"hash": "9bb8d7a93e9a"
+		},
+		"svelte/01-introduction/03-svelte-files.md": {
+			"hash": "85e86e5bddb0"
+		},
+		"svelte/01-introduction/04-svelte-js-files.md": {
+			"hash": "712163779c42"
+		},
+		"svelte/01-introduction/index.md": {
+			"hash": "cdc4c2c757c5"
+		},
+		"svelte/02-runes/01-what-are-runes.md": {
+			"hash": "95ab07efbf06"
+		},
+		"svelte/02-runes/02-$state.md": {
+			"hash": "d65f2898c61b"
+		},
+		"svelte/02-runes/03-$derived.md": {
+			"hash": "885e5b5df42b"
+		},
+		"svelte/02-runes/04-$effect.md": {
+			"hash": "4fe85048250f"
+		},
+		"svelte/02-runes/05-$props.md": {
+			"hash": "a344c37cec4d"
+		},
+		"svelte/02-runes/06-$bindable.md": {
+			"hash": "1526d21579ea"
+		},
+		"svelte/02-runes/07-$inspect.md": {
+			"hash": "3ca831a94d24"
+		},
+		"svelte/02-runes/08-$host.md": {
+			"hash": "05ac8f6af82e"
+		},
+		"svelte/02-runes/index.md": {
+			"hash": "3209a86a7c2b"
+		},
+		"svelte/03-template-syntax/01-basic-markup.md": {
+			"hash": "6be325cadc2e"
+		},
+		"svelte/03-template-syntax/02-if.md": {
+			"hash": "08f24f73beba"
+		},
+		"svelte/03-template-syntax/03-each.md": {
+			"hash": "d5bcf07e5240"
+		},
+		"svelte/03-template-syntax/04-key.md": {
+			"hash": "dc7de49f5e15"
+		},
+		"svelte/03-template-syntax/05-await.md": {
+			"hash": "d0737f967edf"
+		},
+		"svelte/03-template-syntax/06-snippet.md": {
+			"hash": "28e30b290d38"
+		},
+		"svelte/03-template-syntax/07-@render.md": {
+			"hash": "59f1ccf349ab"
+		},
+		"svelte/03-template-syntax/08-@html.md": {
+			"hash": "c448cc09285f"
+		},
+		"svelte/03-template-syntax/09-@attach.md": {
+			"hash": "d9a7fddc572a"
+		},
+		"svelte/03-template-syntax/10-@const.md": {
+			"hash": "e0f8dc644e06"
+		},
+		"svelte/03-template-syntax/11-@debug.md": {
+			"hash": "4204eb1f6363"
+		},
+		"svelte/03-template-syntax/11-declaration-tags.md": {
+			"hash": "242c1b225f2d"
+		},
+		"svelte/03-template-syntax/12-bind.md": {
+			"hash": "a44692d1e3a0"
+		},
+		"svelte/03-template-syntax/13-use.md": {
+			"hash": "2a4b7c82510f"
+		},
+		"svelte/03-template-syntax/14-transition.md": {
+			"hash": "e334eda033fc"
+		},
+		"svelte/03-template-syntax/15-in-and-out.md": {
+			"hash": "751c3d12c0dd"
+		},
+		"svelte/03-template-syntax/16-animate.md": {
+			"hash": "73776f315526"
+		},
+		"svelte/03-template-syntax/17-style.md": {
+			"hash": "66c0cc00212f"
+		},
+		"svelte/03-template-syntax/18-class.md": {
+			"hash": "6af56526f413"
+		},
+		"svelte/03-template-syntax/19-await-expressions.md": {
+			"hash": "264e316bda7d"
+		},
+		"svelte/03-template-syntax/index.md": {
+			"hash": "34a150c8f67c"
+		},
+		"svelte/04-styling/01-scoped-styles.md": {
+			"hash": "abec41653eb9"
+		},
+		"svelte/04-styling/02-global-styles.md": {
+			"hash": "2529c8c6b744"
+		},
+		"svelte/04-styling/03-custom-properties.md": {
+			"hash": "4c71513242ac"
+		},
+		"svelte/04-styling/04-nested-style-elements.md": {
+			"hash": "874d83280b44"
+		},
+		"svelte/04-styling/index.md": {
+			"hash": "ec71a979d31c"
+		},
+		"svelte/05-special-elements/01-svelte-boundary.md": {
+			"hash": "ced5caa13097"
+		},
+		"svelte/05-special-elements/02-svelte-window.md": {
+			"hash": "e2ac83588798"
+		},
+		"svelte/05-special-elements/03-svelte-document.md": {
+			"hash": "d8e768d3839b"
+		},
+		"svelte/05-special-elements/04-svelte-body.md": {
+			"hash": "ad47475bf271"
+		},
+		"svelte/05-special-elements/05-svelte-head.md": {
+			"hash": "c21d7246e4eb"
+		},
+		"svelte/05-special-elements/06-svelte-element.md": {
+			"hash": "38c6c6a69d54"
+		},
+		"svelte/05-special-elements/07-svelte-options.md": {
+			"hash": "7d1eaf11468d"
+		},
+		"svelte/05-special-elements/index.md": {
+			"hash": "2553c0c3f9e9"
+		},
+		"svelte/06-runtime/01-stores.md": {
+			"hash": "cb50a5c96515"
+		},
+		"svelte/06-runtime/02-context.md": {
+			"hash": "40f5e775d67a"
+		},
+		"svelte/06-runtime/03-lifecycle-hooks.md": {
+			"hash": "81f111d73be4"
+		},
+		"svelte/06-runtime/04-imperative-component-api.md": {
+			"hash": "98da4fb1fb3b"
+		},
+		"svelte/06-runtime/05-hydratable.md": {
+			"hash": "4524c7940aa2"
+		},
+		"svelte/06-runtime/index.md": {
+			"hash": "0aba59ee8bf4"
+		},
+		"svelte/07-misc/.generated/browser-support-features.md": {
+			"hash": "1f4361ac41c6"
+		},
+		"svelte/07-misc/.generated/browser-support.md": {
+			"hash": "de53eed50164"
+		},
+		"svelte/07-misc/01-best-practices.md": {
+			"hash": "d109fc51755e"
+		},
+		"svelte/07-misc/02-testing.md": {
+			"hash": "f9955df93bb2"
+		},
+		"svelte/07-misc/03-typescript.md": {
+			"hash": "71f4337d0c9b"
+		},
+		"svelte/07-misc/04-custom-elements.md": {
+			"hash": "09acdeb210f3"
+		},
+		"svelte/07-misc/05-browser-support.md": {
+			"hash": "0610d6bc4b40"
+		},
+		"svelte/07-misc/06-v4-migration-guide.md": {
+			"hash": "0fb5add4e3ba"
+		},
+		"svelte/07-misc/07-v5-migration-guide.md": {
+			"hash": "2d8696715c82"
+		},
+		"svelte/07-misc/08-custom-renderers.md": {
+			"hash": "07c7dbf00c77"
+		},
+		"svelte/07-misc/99-faq.md": {
+			"hash": "1935566671d5"
+		},
+		"svelte/07-misc/index.md": {
+			"hash": "ae1298b73b2f"
+		},
+		"svelte/98-reference/.generated/client-errors.md": {
+			"hash": "81ce95e60d7d"
+		},
+		"svelte/98-reference/.generated/client-warnings.md": {
+			"hash": "ee88a9e668e4"
+		},
+		"svelte/98-reference/.generated/compile-errors.md": {
+			"hash": "d3edbbbfa7bb"
+		},
+		"svelte/98-reference/.generated/compile-warnings.md": {
+			"hash": "88665bc220bd"
+		},
+		"svelte/98-reference/.generated/server-errors.md": {
+			"hash": "b2e94bcaaeaf"
+		},
+		"svelte/98-reference/.generated/server-warnings.md": {
+			"hash": "cbeb399c42bb"
+		},
+		"svelte/98-reference/.generated/shared-errors.md": {
+			"hash": "a8b78f869a1e"
+		},
+		"svelte/98-reference/.generated/shared-warnings.md": {
+			"hash": "7b721ec80406"
+		},
+		"svelte/98-reference/20-svelte.md": {
+			"hash": "8ecf8ae9052c"
+		},
+		"svelte/98-reference/21-svelte-action.md": {
+			"hash": "9a52d97d7b1b"
+		},
+		"svelte/98-reference/21-svelte-animate.md": {
+			"hash": "d5ec003ce00d"
+		},
+		"svelte/98-reference/21-svelte-attachments.md": {
+			"hash": "de9538d91339"
+		},
+		"svelte/98-reference/21-svelte-compiler.md": {
+			"hash": "87301669d95e"
+		},
+		"svelte/98-reference/21-svelte-easing.md": {
+			"hash": "8b2090b5a670"
+		},
+		"svelte/98-reference/21-svelte-events.md": {
+			"hash": "d58f89f9353d"
+		},
+		"svelte/98-reference/21-svelte-legacy.md": {
+			"hash": "07389d7e6bcf"
+		},
+		"svelte/98-reference/21-svelte-motion.md": {
+			"hash": "de04589ee520"
+		},
+		"svelte/98-reference/21-svelte-reactivity-window.md": {
+			"hash": "a4fa536ab6f7"
+		},
+		"svelte/98-reference/21-svelte-reactivity.md": {
+			"hash": "21c7763dbd32"
+		},
+		"svelte/98-reference/21-svelte-renderer.md": {
+			"hash": "3a09333e7062"
+		},
+		"svelte/98-reference/21-svelte-server.md": {
+			"hash": "8727c59a7301"
+		},
+		"svelte/98-reference/21-svelte-store.md": {
+			"hash": "1a3aaf43d602"
+		},
+		"svelte/98-reference/21-svelte-transition.md": {
+			"hash": "8f116dda3d6a"
+		},
+		"svelte/98-reference/30-compiler-errors.md": {
+			"hash": "a7fc285386a6"
+		},
+		"svelte/98-reference/30-compiler-warnings.md": {
+			"hash": "9f6267a77e92"
+		},
+		"svelte/98-reference/30-runtime-errors.md": {
+			"hash": "002e52fb88b4"
+		},
+		"svelte/98-reference/30-runtime-warnings.md": {
+			"hash": "764f6669b0a1"
+		},
+		"svelte/98-reference/index.md": {
+			"hash": "69a4a37281b6"
+		},
+		"svelte/99-legacy/00-legacy-overview.md": {
+			"hash": "edec2550e618"
+		},
+		"svelte/99-legacy/01-legacy-let.md": {
+			"hash": "291e35c9ad15"
+		},
+		"svelte/99-legacy/02-legacy-reactive-assignments.md": {
+			"hash": "ea0421f5027f"
+		},
+		"svelte/99-legacy/03-legacy-export-let.md": {
+			"hash": "76a817b6c501"
+		},
+		"svelte/99-legacy/04-legacy-$$props-and-$$restProps.md": {
+			"hash": "bf1669ff478e"
+		},
+		"svelte/99-legacy/10-legacy-on.md": {
+			"hash": "4d34afe58e81"
+		},
+		"svelte/99-legacy/20-legacy-slots.md": {
+			"hash": "331b65b0bceb"
+		},
+		"svelte/99-legacy/21-legacy-$$slots.md": {
+			"hash": "68bda3ae0cf8"
+		},
+		"svelte/99-legacy/22-legacy-svelte-fragment.md": {
+			"hash": "0d354cd69488"
+		},
+		"svelte/99-legacy/30-legacy-svelte-component.md": {
+			"hash": "cd9051d9e656"
+		},
+		"svelte/99-legacy/31-legacy-svelte-self.md": {
+			"hash": "0b61212a68da"
+		},
+		"svelte/99-legacy/40-legacy-component-api.md": {
+			"hash": "acd0af6df0c6"
+		},
+		"svelte/99-legacy/index.md": {
+			"hash": "a331639373f3"
+		},
+		"svelte/index.md": {
+			"hash": "ebdfbcbedaf5"
+		}
+	}
+}
