@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import path from 'node:path';
+import { parseFrontmatter } from '../src/lib/server/frontmatter.ts';
 
 export const ROOT = path.resolve(import.meta.dirname, '..');
 /** 원문 스냅샷 (git으로 관리) */
@@ -42,16 +43,9 @@ export function hashContent(content: string | Buffer): string {
 	return createHash('sha256').update(content).digest('hex').slice(0, 12);
 }
 
-/** 맨 앞 frontmatter의 `key: value` 한 줄짜리 값만 읽는다 (중첩 YAML은 지원하지 않음). */
+/** 번역본 frontmatter 값 (사이트와 같은 파서 사용) */
 export function readFrontmatter(md: string): Record<string, string> {
-	const match = md.match(/^---\r?\n([\s\S]*?)\r?\n---/);
-	if (!match) return {};
-	const data: Record<string, string> = {};
-	for (const line of match[1].split(/\r?\n/)) {
-		const m = line.match(/^([A-Za-z_][\w-]*):\s*(.*)$/);
-		if (m) data[m[1]] = m[2].trim().replace(/^(['"])(.*)\1$/, '$2');
-	}
-	return data;
+	return parseFrontmatter(md).data;
 }
 
 export function toPosix(p: string): string {

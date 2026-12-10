@@ -1,15 +1,64 @@
 <script lang="ts">
 	import './layout.css';
-	import DemoLinks from './demo/DemoLinks.svelte';
 	import favicon from '#lib/assets/favicon.svg';
+	import { REPO_URL, SITE_NAME } from '#lib/site.ts';
+	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
+	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	const nav = [
+		{ href: resolve('/docs/[pkg]', { pkg: 'svelte' }), label: 'Svelte' },
+		{ href: resolve('/docs/[pkg]', { pkg: 'kit' }), label: 'SvelteKit' }
+	];
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
+<header
+	class="sticky top-0 z-20 border-b border-zinc-200 bg-white/90 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/90"
+>
+	<div class="mx-auto flex h-14 max-w-screen-2xl items-center gap-4 px-4 sm:gap-6">
+		<a href={resolve('/')} class="shrink-0 font-bold text-zinc-900 dark:text-zinc-100">
+			<span class="hidden sm:inline">{SITE_NAME}</span>
+			<span class="sm:hidden">Svelte 한국어</span>
+		</a>
+		<nav class="flex gap-4 text-sm">
+			{#each nav as item (item.href)}
+				<a
+					href={item.href}
+					class={[
+						'hover:text-orange-600',
+						page.url.pathname.startsWith(item.href)
+							? 'font-semibold text-orange-600'
+							: 'text-zinc-600 dark:text-zinc-400'
+					]}
+				>
+					{item.label}
+				</a>
+			{/each}
+		</nav>
+		<div class="ml-auto flex items-center gap-1">
+			<a
+				href={REPO_URL}
+				rel="external"
+				class="flex size-9 items-center justify-center rounded-md text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+				aria-label="GitHub 저장소"
+				title="GitHub 저장소"
+			>
+				<svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true">
+					<path
+						d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"
+					/>
+				</svg>
+			</a>
+			<ThemeToggle />
+		</div>
+	</div>
+</header>
+
 {@render children()}
-<DemoLinks />
