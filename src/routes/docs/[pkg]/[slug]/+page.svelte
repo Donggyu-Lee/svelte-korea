@@ -32,7 +32,10 @@
 <div class="flex">
 	<main class="min-w-0 flex-1 px-4 py-8 sm:px-6 lg:px-12 lg:py-10">
 		<article class="mx-auto max-w-3xl">
-			<h1 class="text-2xl font-bold break-words text-zinc-900 sm:text-3xl dark:text-zinc-100">
+			<h1
+				id="top"
+				class="scroll-mt-28 text-2xl font-bold break-words text-zinc-900 sm:text-3xl lg:scroll-mt-20 dark:text-zinc-100"
+			>
 				{data.title}
 			</h1>
 
@@ -126,23 +129,24 @@
 		</article>
 	</main>
 
-	{#if data.toc.length}
-		<aside
-			class="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-56 shrink-0 overflow-y-auto py-10 pr-4 xl:block"
-		>
-			<h2 class="mb-2 text-xs font-semibold tracking-wide text-zinc-500 uppercase">목차</h2>
-			<ul class="space-y-1 text-sm">
-				{#each data.toc as item (item.id)}
-					<li class={item.depth === 3 ? 'pl-3' : ''}>
-						<a
-							href="#{item.id}"
-							class="block text-zinc-600 hover:text-orange-600 dark:text-zinc-400"
-						>
-							{item.text}
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</aside>
-	{/if}
+	<!-- 하위 제목이 없는 문서도 칸을 유지해서 본문 폭을 일정하게 (svelte.dev 와 같은 방식) -->
+	<aside
+		class="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-56 shrink-0 overflow-y-auto py-10 pr-4 xl:block"
+	>
+		<h2 class="mb-2 text-xs font-semibold tracking-wide text-zinc-500 uppercase">이 문서의 목차</h2>
+		<ul class="space-y-1 text-sm">
+			<li>
+				<a href="#top" class="block text-zinc-600 hover:text-orange-600 dark:text-zinc-400">
+					{data.title}
+				</a>
+			</li>
+			{#each data.toc as item (item.id)}
+				<li class={item.depth === 3 ? 'pl-3' : ''}>
+					<a href="#{item.id}" class="block text-zinc-600 hover:text-orange-600 dark:text-zinc-400">
+						{item.text}
+					</a>
+				</li>
+			{/each}
+		</ul>
+	</aside>
 </div>
