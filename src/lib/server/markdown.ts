@@ -203,7 +203,8 @@ export function renderMarkdown(body: string, options: RenderOptions) {
 				// 번역문: `## 한글 제목 {#Original-heading}`
 				let explicit: string | null = null;
 				text = text.replace(/\s*\{#([^}]+)\}\s*$/, (_, id: string) => {
-					explicit = id;
+					// parseInline 결과라 HTML 이스케이프되어 있음 (예: Vite&#39;s)
+					explicit = decodeHtmlEntities(id);
 					return '';
 				});
 
