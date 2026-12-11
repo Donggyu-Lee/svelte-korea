@@ -1,12 +1,14 @@
 <!--
 	튜토리얼 편집기 (Svelte 파트)
 	- 왼쪽 탭에서 파일을 고르고 CodeMirror 로 편집한다
-	- 바뀔 때마다 워커에서 컴파일해 아래 iframe 에 바로 반영한다
+	- 자동 실행이 켜져 있으면 입력이 멈출 때마다 워커에서 컴파일해 아래 iframe 에 반영한다
+	  (꺼져 있으면 [실행] 버튼이나 ⌘/Ctrl+Enter 로만)
+	- 컴파일 에러는 입력을 잠시 멈춘 뒤에만 한 줄로 보여준다 (치는 동안 깜빡이지 않도록)
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { SvelteMap } from 'svelte/reactivity';
-	import { EditorState, Compartment } from '@codemirror/state';
+	import { EditorState, Compartment, Prec } from '@codemirror/state';
 	import { EditorView, keymap } from '@codemirror/view';
 	import { indentWithTab } from '@codemirror/commands';
 	import { basicSetup } from 'codemirror';
@@ -48,10 +50,23 @@
 	const theme = new Compartment();
 
 	let srcdoc = $state('');
+	/** 마지막으로 성공한 번들 (테마가 바뀌면 다시 컴파일하지 않고 문서만 새로 만든다) */
+	let lastCode = '';
 	let error = $state<{ message: string; file?: string; line?: number } | null>(null);
+	/** 에러를 화면에 보여줄지 (입력을 멈춘 뒤에만) */
+	let errorShown = $state(false);
+	let errorOpen = $state(false);
 	let logs = $state<{ level: string; text: string }[]>([]);
 	let compiling = $state(false);
 	let dark = $state(false);
+
+	/** 자동 실행 여부 (브라우저에 저장) */
+	let auto = $state(true);
+	const AUTO_KEY = 'repl-auto-run';
+	/** 마지막으로 실행한 코드와 지금 코드가 다른지 */
+	const snapshot = $derived(JSON.stringify([...files]));
+	let ranSnapshot = $state('');
+	const dirty = $derived(snapshot !== ranSnapshot);
 
 	const names = $derived([...files.keys()]);
 	const changed = $derived(new Set(solution.map((f) => f.name)));
@@ -71,6 +86,8 @@
 				extensions: [
 					basicSetup,
 					keymap.of([indentWithTab]),
+					// 기본 키맵의 Mod-Enter(빈 줄 삽입)보다 먼저
+					Prec.highest(keymap.of([{ key: 'Mod-Enter', run: () => (run(), true) }])),
 					EditorState.tabSize.of(2),
 					language(name),
 					theme.of(dark ? oneDark : []),
@@ -101,34 +118,58 @@
 		states.clear();
 		if (!files.has(selected)) selected = [...files.keys()][0];
 		view?.setState(stateFor(selected));
+		run();
 	}
 
-	// 컴파일 (입력이 잠시 멈추면)
+	// 컴파일
 	let worker: Worker | undefined;
 	let requestId = 0;
 	let timer: ReturnType<typeof setTimeout>;
+	let errorTimer: ReturnType<typeof setTimeout>;
+	let lastEdit = 0;
+	/** 입력을 멈추고 이만큼 지나야 에러를 보여준다 */
+	const ERROR_DELAY = 1200;
 
-	function schedule() {
+	function run() {
 		clearTimeout(timer);
-		timer = setTimeout(() => {
-			if (!worker) return;
-			compiling = true;
-			const request: CompileRequest = {
-				id: ++requestId,
-				files: [...hidden, ...[...files].map(([name, contents]) => ({ name, contents }))]
-			};
-			worker.postMessage(request);
-		}, 300);
+		if (!worker) return;
+		compiling = true;
+		ranSnapshot = snapshot;
+		const request: CompileRequest = {
+			id: ++requestId,
+			files: [...hidden, ...[...files].map(([name, contents]) => ({ name, contents }))]
+		};
+		worker.postMessage(request);
 	}
 
+	function showError(immediate: boolean) {
+		clearTimeout(errorTimer);
+		const wait = immediate ? 0 : Math.max(0, ERROR_DELAY - (Date.now() - lastEdit));
+		errorTimer = setTimeout(() => (errorShown = true), wait);
+	}
+
+	// 코드가 바뀔 때마다: 보이던 에러는 숨기고, 자동 실행이면 잠시 뒤 컴파일
 	$effect(() => {
-		void [...files.values()]; // 내용이 바뀔 때마다
-		schedule();
+		void snapshot;
+		lastEdit = Date.now();
+		clearTimeout(errorTimer);
+		errorShown = false;
+		if (auto) {
+			clearTimeout(timer);
+			timer = setTimeout(run, 300);
+		}
 	});
+
+	function setAuto(value: boolean) {
+		auto = value;
+		localStorage.setItem(AUTO_KEY, value ? '1' : '0');
+		if (value && dirty) run();
+	}
 
 	onMount(() => {
 		const root = document.documentElement;
 		dark = root.classList.contains('dark');
+		auto = localStorage.getItem(AUTO_KEY) !== '0';
 		// 사이트 테마가 바뀌면 편집기·미리보기도 따라간다
 		const observer = new MutationObserver(() => {
 			const next = root.classList.contains('dark');
@@ -137,7 +178,7 @@
 			view?.dispatch({ effects: theme.reconfigure(dark ? oneDark : []) });
 			states.clear();
 			if (view && selected) states.set(selected, view.state);
-			schedule();
+			if (lastCode) srcdoc = previewDocument(lastCode, baseCss, dark);
 		});
 		observer.observe(root, { attributes: true, attributeFilter: ['class'] });
 
@@ -149,13 +190,18 @@
 			compiling = false;
 			if (event.data.error) {
 				error = event.data.error;
+				errorOpen = false;
+				// 자동 실행 중이면 입력을 멈춘 뒤에, 직접 실행했으면 바로
+				showError(!auto);
 			} else {
 				error = null;
+				errorShown = false;
 				logs = [];
-				srcdoc = previewDocument(event.data.code, baseCss, dark);
+				lastCode = event.data.code;
+				srcdoc = previewDocument(lastCode, baseCss, dark);
 			}
 		});
-		schedule();
+		run();
 
 		function onMessage(event: MessageEvent) {
 			const data = event.data as { source?: string; type: string; args: string[] };
@@ -170,6 +216,7 @@
 			worker?.terminate();
 			view?.destroy();
 			clearTimeout(timer);
+			clearTimeout(errorTimer);
 		};
 	});
 
@@ -183,9 +230,13 @@
 >
 	<!-- 파일 탭 + 버튼 -->
 	<div
-		class="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-zinc-200 bg-zinc-50 px-2 dark:border-zinc-800 dark:bg-zinc-900"
+		class="flex shrink-0 flex-wrap items-end gap-x-1 border-b border-zinc-200 bg-zinc-50 px-2 dark:border-zinc-800 dark:bg-zinc-900"
 	>
-		<div class="flex min-w-0 gap-1 pt-2" role="tablist" aria-label="파일">
+		<div
+			class="flex max-w-full min-w-0 gap-1 overflow-x-auto pt-2"
+			role="tablist"
+			aria-label="파일"
+		>
 			{#each names as name (name)}
 				<button
 					type="button"
@@ -204,7 +255,33 @@
 				</button>
 			{/each}
 		</div>
-		<div class="ml-auto flex shrink-0 gap-1 py-1.5 pl-2">
+		<div class="ml-auto flex shrink-0 items-center gap-1 self-center py-1.5 pl-2">
+			<label
+				class="mr-1 flex cursor-pointer items-center gap-1 text-xs text-zinc-600 dark:text-zinc-400"
+			>
+				<input
+					type="checkbox"
+					checked={auto}
+					onchange={(e) => setAuto(e.currentTarget.checked)}
+					class="accent-orange-600"
+				/>
+				자동 실행
+			</label>
+			{#if !auto}
+				<button
+					type="button"
+					onclick={run}
+					title="실행 (⌘/Ctrl+Enter)"
+					class={[
+						'rounded-md border px-2.5 py-1 text-xs font-medium',
+						dirty
+							? 'border-orange-600 bg-orange-600 text-white hover:bg-orange-700'
+							: 'border-zinc-300 bg-white hover:border-orange-500 hover:text-orange-600 dark:border-zinc-700 dark:bg-zinc-900'
+					]}
+				>
+					▶ 실행
+				</button>
+			{/if}
 			{#if changed.size}
 				<button
 					type="button"
@@ -234,7 +311,8 @@
 			class="flex h-8 shrink-0 items-center gap-2 border-b border-zinc-200 px-3 text-xs text-zinc-500 dark:border-zinc-800"
 		>
 			<span class="font-medium">미리보기</span>
-			{#if compiling}<span aria-live="polite">컴파일 중…</span>{/if}
+			{#if compiling}<span aria-live="polite">컴파일 중…</span>
+			{:else if !auto && dirty}<span>바뀐 코드가 아직 실행되지 않았어요 · ⌘/Ctrl+Enter</span>{/if}
 		</div>
 		<iframe
 			title="미리보기"
@@ -243,13 +321,27 @@
 			class="min-h-0 w-full flex-1 bg-white dark:bg-zinc-900"
 		></iframe>
 
-		{#if error}
+		{#if error && errorShown}
+			<!-- 한 줄로 보여주고, 누르면 전체 메시지를 펼친다 -->
 			<div
-				class="absolute inset-x-0 bottom-0 max-h-[60%] overflow-auto border-t border-red-300 bg-red-50 px-3 py-2 font-mono text-xs whitespace-pre-wrap text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-300"
+				class="shrink-0 border-t border-red-300 bg-red-50 font-mono text-xs text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-300"
 				role="alert"
 			>
-				{#if error.file}<strong>{label(error.file)}{error.line ? `:${error.line}` : ''}</strong>
-				{/if}{error.message}
+				<button
+					type="button"
+					onclick={() => (errorOpen = !errorOpen)}
+					aria-expanded={errorOpen}
+					class="flex w-full items-center gap-2 px-3 py-1.5 text-left"
+				>
+					<span aria-hidden="true">{errorOpen ? '▾' : '▸'}</span>
+					{#if error.file}<strong class="shrink-0">
+							{label(error.file)}{error.line ? `:${error.line}` : ''}
+						</strong>{/if}
+					<span class="truncate">{error.message.split('\n')[0]}</span>
+				</button>
+				{#if errorOpen}
+					<pre class="max-h-48 overflow-auto px-3 pb-2 whitespace-pre-wrap">{error.message}</pre>
+				{/if}
 			</div>
 		{:else if logs.length}
 			<details
