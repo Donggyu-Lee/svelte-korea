@@ -28,7 +28,12 @@ export interface LessonFile {
 	name: string;
 	/** 텍스트 파일이면 내용, 이미지·오디오 같은 바이너리면 null */
 	contents: string | null;
+	/** 바이너리 파일의 data URL (편집기에서 import 할 때 쓴다) */
+	dataUrl?: string;
 }
+
+/** 텍스트 파일은 문자열, 바이너리는 data URL 을 담은 객체 */
+type Asset = string | { dataUrl: string };
 
 export interface Lesson {
 	topic: Topic;
@@ -48,6 +53,8 @@ export interface Lesson {
 	start: LessonFile[];
 	/** 정답에서 달라지는 파일 (없으면 빈 배열) */
 	solution: LessonFile[];
+	/** 레슨의 package.json (외부 패키지 버전을 정할 때 쓴다) */
+	packageJson?: string;
 }
 
 export interface TutorialPart {
@@ -78,16 +85,14 @@ const textAssets = import.meta.glob<string>(
 	{ query: '?raw', import: 'default', eager: true, exhaustive: true }
 );
 // 바이너리(이미지·오디오)와 __delete 표시는 이름만 필요하다
-const otherAssets = Object.keys(
-	import.meta.glob(
-		[
-			'/upstream/tutorial/**/+assets/**/*.{png,jpg,webp,gif,mp3}',
-			'/upstream/tutorial/**/+assets/**/__delete'
-		],
-		{
-			exhaustive: true
-		}
-	)
+// 이미지·오디오는 data URL 로 (편집기 미리보기에서 import 할 수 있도록)
+const binaryAssets = import.meta.glob<string>(
+	'/upstream/tutorial/**/+assets/**/*.{png,jpg,webp,gif,mp3}',
+	{ query: '?inline', import: 'default', eager: true }
+);
+// __delete 표시는 이름만 필요하다
+const deleteMarkers = Object.keys(
+	import.meta.glob('/upstream/tutorial/**/+assets/**/__delete', { exhaustive: true })
 );
 
 const hashes = manifest.files as Record<string, { hash: string }>;
@@ -107,14 +112,17 @@ function load(file: string) {
 }
 
 /** `dir/+assets/` 아래 파일들 (key: +assets 기준 경로) */
-function assetsOf(dir: string): Record<string, string | null> {
+function assetsOf(dir: string): Record<string, Asset> {
 	const prefix = `${ROOT}${dir ? dir + '/' : ''}+assets/`;
-	const out: Record<string, string | null> = {};
+	const out: Record<string, Asset> = {};
 	for (const [key, value] of Object.entries(textAssets)) {
 		if (key.startsWith(prefix)) out[key.slice(prefix.length)] = value;
 	}
-	for (const key of otherAssets) {
-		if (key.startsWith(prefix)) out[key.slice(prefix.length)] = null;
+	for (const [key, dataUrl] of Object.entries(binaryAssets)) {
+		if (key.startsWith(prefix)) out[key.slice(prefix.length)] = { dataUrl };
+	}
+	for (const key of deleteMarkers) {
+		if (key.startsWith(prefix)) out[key.slice(prefix.length)] = '';
 	}
 	return out;
 }
@@ -130,7 +138,7 @@ function subdirs(dir: string): string[] {
 	return [...names].sort();
 }
 
-function overlay(base: Record<string, string | null>, changes: Record<string, string | null>) {
+function overlay(base: Record<string, Asset>, changes: Record<string, Asset>) {
 	const out = { ...base };
 	for (const [key, value] of Object.entries(changes)) {
 		if (key.endsWith('__delete')) {
@@ -149,10 +157,14 @@ function scopePrefix(scope: string | undefined): string {
 	return (m?.[1] ?? '/').replace(/^\//, '');
 }
 
-function toFiles(files: Record<string, string | null>, prefix: string): LessonFile[] {
+function toFiles(files: Record<string, Asset>, prefix: string): LessonFile[] {
 	return Object.entries(files)
 		.filter(([name]) => name.startsWith(prefix))
-		.map(([name, contents]) => ({ name, contents }))
+		.map(([name, value]) =>
+			typeof value === 'string'
+				? { name, contents: value }
+				: { name, contents: null, dataUrl: value.dataUrl }
+		)
 		.sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -160,7 +172,7 @@ function build() {
 	const parts: TutorialPart[] = [];
 	const lessons = new Map<string, Lesson>();
 	const common = assetsOf('');
-	let files: Record<string, string | null> = {};
+	let files: Record<string, Asset> = {};
 
 	for (const partDir of subdirs('')) {
 		const partDoc = load(`tutorial/${partDir}/index.md`);
@@ -192,8 +204,8 @@ function build() {
 				const doc = load(file);
 				const assets = assetsOf(lessonPath);
 
-				const a: Record<string, string | null> = {};
-				const b: Record<string, string | null> = {};
+				const a: Record<string, Asset> = {};
+				const b: Record<string, Asset> = {};
 				for (const [key, value] of Object.entries(assets)) {
 					if (key.startsWith('app-a/')) a[key.slice(6)] = value;
 					else if (key.startsWith('app-b/')) b[key.slice(6)] = value;
@@ -228,6 +240,8 @@ function build() {
 					chapter: { title: chapter.title },
 					focus: meta.focus?.replace(/^\//, ''),
 					start: shown,
+					packageJson:
+						typeof start['package.json'] === 'string' ? start['package.json'] : undefined,
 					solution
 				};
 				lessons.set(key, lesson);
@@ -251,6 +265,11 @@ export function getLesson(topic: Topic, slug: string): Lesson | undefined {
 /** 전체 순서 (이전/다음 링크용, Svelte → SvelteKit 이어짐) */
 export function getOrderedLessons(): Lesson[] {
 	return [...tutorial.lessons.values()];
+}
+
+/** 미리보기 기본 스타일 (svelte.dev 튜토리얼의 static/shared.css) */
+export function getSharedCss(): string {
+	return textAssets[`${ROOT}+assets/static/shared.css`] ?? '';
 }
 
 export function getTutorialSource() {

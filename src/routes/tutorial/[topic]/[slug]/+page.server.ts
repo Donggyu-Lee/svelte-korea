@@ -4,6 +4,7 @@ import { highlightFile, renderMarkdown } from '#lib/server/markdown.ts';
 import {
 	getLesson,
 	getOrderedLessons,
+	getSharedCss,
 	getTutorialSource,
 	isTopic,
 	type LessonFile
@@ -20,6 +21,10 @@ function files(list: LessonFile[]) {
 		html: f.contents === null ? null : highlightFile(f.contents, f.name),
 		code: f.contents
 	}));
+}
+
+function textOnly(list: LessonFile[]) {
+	return list.flatMap((f) => (f.contents === null ? [] : [{ name: f.name, contents: f.contents }]));
 }
 
 export const load: PageServerLoad = ({ params }) => {
@@ -50,6 +55,24 @@ export const load: PageServerLoad = ({ params }) => {
 		outdated: lesson.outdated,
 		focus: lesson.focus,
 		start: files(lesson.start),
+		// Svelte 파트는 브라우저에서 바로 컴파일해 실행한다 (SvelteKit 파트는 아직 코드 보기만)
+		repl:
+			lesson.topic === 'svelte' && lesson.start.some((f) => f.name === 'src/lib/App.svelte')
+				? {
+						start: textOnly(lesson.start),
+						solution: textOnly(lesson.solution),
+						// package.json 과 이미지·오디오(data URL)는 편집기에 보이지 않지만 컴파일에 필요하다
+						hidden: [
+							...(lesson.packageJson
+								? [{ name: 'package.json', contents: lesson.packageJson }]
+								: []),
+							...lesson.start.flatMap((f) =>
+								f.dataUrl ? [{ name: f.name, contents: f.dataUrl }] : []
+							)
+						],
+						baseCss: getSharedCss()
+					}
+				: null,
 		solution: files(lesson.solution),
 		prev: link(ordered[index - 1]),
 		next: link(ordered[index + 1]),
