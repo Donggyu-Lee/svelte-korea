@@ -1,12 +1,6 @@
 import { error } from '@sveltejs/kit';
-import {
-	getAllPages,
-	getOrderedPages,
-	getPage,
-	getSourceInfo,
-	findPagePath,
-	isPkg
-} from '#lib/server/docs.ts';
+import { getAllPages, getOrderedPages, getPage, getSourceInfo, isPkg } from '#lib/server/docs.ts';
+import { findSitePath } from '#lib/server/links.ts';
 import { renderMarkdown } from '#lib/server/markdown.ts';
 import { REPO_URL } from '#lib/site.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
@@ -23,7 +17,7 @@ export const load: PageServerLoad = ({ params }) => {
 	const { html, toc } = renderMarkdown(page.body, {
 		path: `/docs/${page.pkg}/${page.slug}`,
 		upstreamUrl,
-		findPage: findPagePath
+		findPage: findSitePath
 	});
 
 	const ordered = getOrderedPages(page.pkg);

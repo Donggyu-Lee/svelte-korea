@@ -1,28 +1,10 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { SITE_NAME } from '#lib/site.ts';
-	import type { Attachment } from 'svelte/attachments';
+	import { copyButtons } from '#lib/copy-buttons.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
-
-	/** 코드 블록 복사 버튼 (렌더링된 HTML 안에 있어서 이벤트 위임으로 처리) */
-	const copyButtons: Attachment<HTMLElement> = (node) => {
-		function onclick(event: MouseEvent) {
-			const button = (event.target as HTMLElement).closest('button.copy');
-			if (!button) return;
-			const code = button.closest('.code-block')?.querySelector('pre')?.textContent ?? '';
-			navigator.clipboard.writeText(code).then(
-				() => {
-					button.textContent = '복사됨';
-					setTimeout(() => (button.textContent = '복사'), 1500);
-				},
-				() => (button.textContent = '복사 실패')
-			);
-		}
-		node.addEventListener('click', onclick);
-		return () => node.removeEventListener('click', onclick);
-	};
 </script>
 
 <svelte:head>

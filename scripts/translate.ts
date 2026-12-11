@@ -22,7 +22,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { parse as parseYaml } from 'yaml';
 import { parseFrontmatter } from '../src/lib/server/frontmatter.ts';
 import { attachHeadingIds, compareStructure, findSourceByHash, readManifest } from './i18n.ts';
-import { CONTENT_DIR, ROOT, UPSTREAM_DIR } from './lib.ts';
+import { CONTENT_DIR, isDoc, ROOT, UPSTREAM_DIR } from './lib.ts';
 
 const MODEL = 'claude-sonnet-5-5';
 // Sonnet 5.5 요금 ($/1M 토큰) — 비용 추정 표시용
@@ -44,7 +44,7 @@ const { values: opts, positionals } = parseArgs({
 // 대상 선택
 
 const manifest = readManifest();
-const allDocs = Object.keys(manifest.files).filter((k) => k.endsWith('.md'));
+const allDocs = Object.keys(manifest.files).filter(isDoc);
 
 type Kind = 'missing' | 'outdated' | 'ok';
 function kindOf(key: string): Kind {

@@ -124,6 +124,13 @@ function highlight(code: string, lang: string, decorations: DecorationItem[]) {
 	}
 }
 
+/** 파일 하나를 통째로 하이라이팅 (튜토리얼 코드 보기용, 강조 표시 문법은 해석하지 않음) */
+export function highlightFile(code: string, filename: string) {
+	const ext = filename.includes('.') ? filename.slice(filename.lastIndexOf('.') + 1) : '';
+	const lang = ext === 'svg' ? 'html' : ext;
+	return highlight(code.trimEnd(), lang, []);
+}
+
 // ---------------------------------------------------------------------------
 
 /**

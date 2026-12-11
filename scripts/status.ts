@@ -13,7 +13,14 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { CONTENT_DIR, MANIFEST_PATH, readFrontmatter, toPosix, type Manifest } from './lib.ts';
+import {
+	CONTENT_DIR,
+	isDoc,
+	type Manifest,
+	MANIFEST_PATH,
+	readFrontmatter,
+	toPosix
+} from './lib.ts';
 
 type Status = 'missing' | 'outdated' | 'ok' | 'orphan';
 interface Entry {
@@ -31,7 +38,7 @@ if (!fs.existsSync(MANIFEST_PATH)) {
 const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8')) as Manifest;
 
 const entries: Entry[] = [];
-const docKeys = Object.keys(manifest.files).filter((k) => k.endsWith('.md'));
+const docKeys = Object.keys(manifest.files).filter(isDoc);
 
 for (const key of docKeys) {
 	const koPath = path.join(CONTENT_DIR, key);

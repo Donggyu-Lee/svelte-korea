@@ -11,6 +11,12 @@
 			"branch": "main",
 			"commit": "101eb9d8f24012e9c8c9c6362ee25522177f5ce5",
 			"committedAt": "2026-12-09T15:16:33+01:00"
+		},
+		"tutorial": {
+			"repo": "https://github.com/sveltejs/svelte.dev.git",
+			"branch": "main",
+			"commit": "083fada13e81c1bd38dd742a0fd57ffe4d95ee52",
+			"committedAt": "2026-12-10T23:34:22+01:00"
 		}
 	},
 	"files": {
@@ -598,6 +604,1905 @@
 		},
 		"svelte/index.md": {
 			"hash": "ebdfbcbedaf5"
+		},
+		"tutorial/+assets/package.json": {
+			"hash": "697c31c4a35d"
+		},
+		"tutorial/+assets/src/__client.js": {
+			"hash": "dc0f11514746"
+		},
+		"tutorial/+assets/src/app.html": {
+			"hash": "e19b8fd5c866"
+		},
+		"tutorial/+assets/src/routes/+page.svelte": {
+			"hash": "e3b0c44298fc"
+		},
+		"tutorial/+assets/static/shared.css": {
+			"hash": "688620254e2e"
+		},
+		"tutorial/+assets/vite.config.js": {
+			"hash": "57fab6695036"
+		},
+		"tutorial/01-svelte/+assets/src/routes/+error.svelte": {
+			"hash": "75c5acdfacb8"
+		},
+		"tutorial/01-svelte/+assets/src/routes/+layout.js": {
+			"hash": "f21b64d615df"
+		},
+		"tutorial/01-svelte/+assets/src/routes/+page.svelte": {
+			"hash": "b614d6d1eec5"
+		},
+		"tutorial/01-svelte/01-introduction/01-welcome-to-svelte/+assets/app-a/src/lib/App.svelte": {
+			"hash": "eb2d2fb80c9a"
+		},
+		"tutorial/01-svelte/01-introduction/01-welcome-to-svelte/index.md": {
+			"hash": "fa18cfd99796"
+		},
+		"tutorial/01-svelte/01-introduction/02-your-first-component/+assets/app-a/src/lib/App.svelte": {
+			"hash": "ba7dbc28229e"
+		},
+		"tutorial/01-svelte/01-introduction/02-your-first-component/+assets/app-b/src/lib/App.svelte": {
+			"hash": "3b56cd1487f8"
+		},
+		"tutorial/01-svelte/01-introduction/02-your-first-component/index.md": {
+			"hash": "89e57c5bbf55"
+		},
+		"tutorial/01-svelte/01-introduction/03-dynamic-attributes/+assets/app-a/src/lib/App.svelte": {
+			"hash": "488313f210bf"
+		},
+		"tutorial/01-svelte/01-introduction/03-dynamic-attributes/+assets/app-b/src/lib/App.svelte": {
+			"hash": "95fa913774fb"
+		},
+		"tutorial/01-svelte/01-introduction/03-dynamic-attributes/index.md": {
+			"hash": "043a6a13270c"
+		},
+		"tutorial/01-svelte/01-introduction/04-styling/+assets/app-a/src/lib/App.svelte": {
+			"hash": "82c4b584782a"
+		},
+		"tutorial/01-svelte/01-introduction/04-styling/+assets/app-b/src/lib/App.svelte": {
+			"hash": "6811517a3ce3"
+		},
+		"tutorial/01-svelte/01-introduction/04-styling/index.md": {
+			"hash": "867894521612"
+		},
+		"tutorial/01-svelte/01-introduction/05-nested-components/+assets/app-a/src/lib/App.svelte": {
+			"hash": "6811517a3ce3"
+		},
+		"tutorial/01-svelte/01-introduction/05-nested-components/+assets/app-a/src/lib/Nested.svelte": {
+			"hash": "7ee105aa1ff9"
+		},
+		"tutorial/01-svelte/01-introduction/05-nested-components/+assets/app-b/src/lib/App.svelte": {
+			"hash": "fc19c9d9a7e6"
+		},
+		"tutorial/01-svelte/01-introduction/05-nested-components/index.md": {
+			"hash": "7f2dc0d45d59"
+		},
+		"tutorial/01-svelte/01-introduction/06-html-tags/+assets/app-a/src/lib/App.svelte": {
+			"hash": "fd9f5b73e085"
+		},
+		"tutorial/01-svelte/01-introduction/06-html-tags/+assets/app-b/src/lib/App.svelte": {
+			"hash": "7044672ed4ec"
+		},
+		"tutorial/01-svelte/01-introduction/06-html-tags/index.md": {
+			"hash": "ef9805976ed8"
+		},
+		"tutorial/01-svelte/01-introduction/index.md": {
+			"hash": "305a0dadf212"
+		},
+		"tutorial/01-svelte/02-reactivity/01-state/+assets/app-a/src/lib/App.svelte": {
+			"hash": "11d311f71501"
+		},
+		"tutorial/01-svelte/02-reactivity/01-state/+assets/app-b/src/lib/App.svelte": {
+			"hash": "f3f5af62f6ce"
+		},
+		"tutorial/01-svelte/02-reactivity/01-state/index.md": {
+			"hash": "216eb418d28c"
+		},
+		"tutorial/01-svelte/02-reactivity/02-deep-state/+assets/app-a/src/lib/App.svelte": {
+			"hash": "d9043c9105f7"
+		},
+		"tutorial/01-svelte/02-reactivity/02-deep-state/+assets/app-b/src/lib/App.svelte": {
+			"hash": "5d312b6d338b"
+		},
+		"tutorial/01-svelte/02-reactivity/02-deep-state/index.md": {
+			"hash": "e8330c331238"
+		},
+		"tutorial/01-svelte/02-reactivity/03-derived-state/+assets/app-b/src/lib/App.svelte": {
+			"hash": "85c5586c28b0"
+		},
+		"tutorial/01-svelte/02-reactivity/03-derived-state/index.md": {
+			"hash": "f83929c55ee5"
+		},
+		"tutorial/01-svelte/02-reactivity/04-inspecting-state/+assets/app-a/src/lib/App.svelte": {
+			"hash": "5d021b03d64b"
+		},
+		"tutorial/01-svelte/02-reactivity/04-inspecting-state/+assets/app-b/src/lib/App.svelte": {
+			"hash": "73c5c65f725d"
+		},
+		"tutorial/01-svelte/02-reactivity/04-inspecting-state/index.md": {
+			"hash": "b224ad3f914d"
+		},
+		"tutorial/01-svelte/02-reactivity/05-effects/+assets/app-a/src/lib/App.svelte": {
+			"hash": "ce7e7a523b6c"
+		},
+		"tutorial/01-svelte/02-reactivity/05-effects/+assets/app-b/src/lib/App.svelte": {
+			"hash": "239620ec7a18"
+		},
+		"tutorial/01-svelte/02-reactivity/05-effects/index.md": {
+			"hash": "0c8d487d607d"
+		},
+		"tutorial/01-svelte/02-reactivity/06-universal-reactivity/+assets/app-a/src/lib/App.svelte": {
+			"hash": "aa69ed586de3"
+		},
+		"tutorial/01-svelte/02-reactivity/06-universal-reactivity/+assets/app-a/src/lib/Counter.svelte": {
+			"hash": "5f018137e54c"
+		},
+		"tutorial/01-svelte/02-reactivity/06-universal-reactivity/+assets/app-a/src/lib/shared.js": {
+			"hash": "79c3053f26f4"
+		},
+		"tutorial/01-svelte/02-reactivity/06-universal-reactivity/+assets/app-b/src/lib/Counter.svelte": {
+			"hash": "668c9b548195"
+		},
+		"tutorial/01-svelte/02-reactivity/06-universal-reactivity/+assets/app-b/src/lib/shared.js": {
+			"hash": "1dcb14ac92ae"
+		},
+		"tutorial/01-svelte/02-reactivity/06-universal-reactivity/+assets/app-b/src/lib/shared.svelte.js": {
+			"hash": "7427747fee75"
+		},
+		"tutorial/01-svelte/02-reactivity/06-universal-reactivity/index.md": {
+			"hash": "801e63850fa3"
+		},
+		"tutorial/01-svelte/02-reactivity/index.md": {
+			"hash": "b2a8d35f6580"
+		},
+		"tutorial/01-svelte/03-props/01-declaring-props/+assets/app-a/src/lib/App.svelte": {
+			"hash": "9d45f441d1b5"
+		},
+		"tutorial/01-svelte/03-props/01-declaring-props/+assets/app-a/src/lib/Nested.svelte": {
+			"hash": "bdc1450f318f"
+		},
+		"tutorial/01-svelte/03-props/01-declaring-props/+assets/app-b/src/lib/Nested.svelte": {
+			"hash": "734830d90079"
+		},
+		"tutorial/01-svelte/03-props/01-declaring-props/index.md": {
+			"hash": "d84d3eff784a"
+		},
+		"tutorial/01-svelte/03-props/02-default-values/+assets/app-a/src/lib/App.svelte": {
+			"hash": "9d45f441d1b5"
+		},
+		"tutorial/01-svelte/03-props/02-default-values/+assets/app-a/src/lib/Nested.svelte": {
+			"hash": "734830d90079"
+		},
+		"tutorial/01-svelte/03-props/02-default-values/+assets/app-b/src/lib/App.svelte": {
+			"hash": "483db05ac694"
+		},
+		"tutorial/01-svelte/03-props/02-default-values/+assets/app-b/src/lib/Nested.svelte": {
+			"hash": "f2aedbc958e2"
+		},
+		"tutorial/01-svelte/03-props/02-default-values/index.md": {
+			"hash": "2f47bc022810"
+		},
+		"tutorial/01-svelte/03-props/03-spread-props/+assets/app-a/src/lib/App.svelte": {
+			"hash": "5d5028f630df"
+		},
+		"tutorial/01-svelte/03-props/03-spread-props/+assets/app-a/src/lib/PackageInfo.svelte": {
+			"hash": "c76662b9ae32"
+		},
+		"tutorial/01-svelte/03-props/03-spread-props/+assets/app-b/src/lib/App.svelte": {
+			"hash": "e3def3a911a6"
+		},
+		"tutorial/01-svelte/03-props/03-spread-props/index.md": {
+			"hash": "c20cda7238e0"
+		},
+		"tutorial/01-svelte/03-props/index.md": {
+			"hash": "e80494acace9"
+		},
+		"tutorial/01-svelte/04-logic/01-if-blocks/+assets/app-a/src/lib/App.svelte": {
+			"hash": "f3f5af62f6ce"
+		},
+		"tutorial/01-svelte/04-logic/01-if-blocks/+assets/app-b/src/lib/App.svelte": {
+			"hash": "9a67f0d629cd"
+		},
+		"tutorial/01-svelte/04-logic/01-if-blocks/index.md": {
+			"hash": "5965987648c3"
+		},
+		"tutorial/01-svelte/04-logic/02-else-blocks/+assets/app-b/src/lib/App.svelte": {
+			"hash": "570be311e9a1"
+		},
+		"tutorial/01-svelte/04-logic/02-else-blocks/index.md": {
+			"hash": "9fdb1c372317"
+		},
+		"tutorial/01-svelte/04-logic/03-else-if-blocks/+assets/app-b/src/lib/App.svelte": {
+			"hash": "7b960c33d031"
+		},
+		"tutorial/01-svelte/04-logic/03-else-if-blocks/index.md": {
+			"hash": "7bff1ea66c9f"
+		},
+		"tutorial/01-svelte/04-logic/04-each-blocks/+assets/app-a/src/lib/App.svelte": {
+			"hash": "ef20efc38977"
+		},
+		"tutorial/01-svelte/04-logic/04-each-blocks/+assets/app-b/src/lib/App.svelte": {
+			"hash": "477b5633238f"
+		},
+		"tutorial/01-svelte/04-logic/04-each-blocks/index.md": {
+			"hash": "9675fee8f523"
+		},
+		"tutorial/01-svelte/04-logic/05-keyed-each-blocks/+assets/app-a/src/lib/App.svelte": {
+			"hash": "9df05e39fe70"
+		},
+		"tutorial/01-svelte/04-logic/05-keyed-each-blocks/+assets/app-a/src/lib/Thing.svelte": {
+			"hash": "6e5fc5e4f0b4"
+		},
+		"tutorial/01-svelte/04-logic/05-keyed-each-blocks/+assets/app-b/src/lib/App.svelte": {
+			"hash": "21b7e2914129"
+		},
+		"tutorial/01-svelte/04-logic/05-keyed-each-blocks/index.md": {
+			"hash": "fff982cb0746"
+		},
+		"tutorial/01-svelte/04-logic/06-await-blocks/+assets/app-a/src/lib/App.svelte": {
+			"hash": "f53d5d3cf355"
+		},
+		"tutorial/01-svelte/04-logic/06-await-blocks/+assets/app-a/src/lib/utils.js": {
+			"hash": "71c952296fe8"
+		},
+		"tutorial/01-svelte/04-logic/06-await-blocks/+assets/app-b/src/lib/App.svelte": {
+			"hash": "6db011f5f3f1"
+		},
+		"tutorial/01-svelte/04-logic/06-await-blocks/index.md": {
+			"hash": "6f569ad63bf4"
+		},
+		"tutorial/01-svelte/04-logic/index.md": {
+			"hash": "3c02ca004190"
+		},
+		"tutorial/01-svelte/05-events/01-dom-events/+assets/app-a/src/lib/App.svelte": {
+			"hash": "5025a59cd9bb"
+		},
+		"tutorial/01-svelte/05-events/01-dom-events/+assets/app-b/src/lib/App.svelte": {
+			"hash": "21e4bc3f2c40"
+		},
+		"tutorial/01-svelte/05-events/01-dom-events/index.md": {
+			"hash": "f212e7cd7a97"
+		},
+		"tutorial/01-svelte/05-events/02-inline-handlers/+assets/app-b/src/lib/App.svelte": {
+			"hash": "5643a136a1d7"
+		},
+		"tutorial/01-svelte/05-events/02-inline-handlers/index.md": {
+			"hash": "3ed790783596"
+		},
+		"tutorial/01-svelte/05-events/03-capturing/+assets/app-a/src/lib/App.svelte": {
+			"hash": "f353cc46ae84"
+		},
+		"tutorial/01-svelte/05-events/03-capturing/+assets/app-b/src/lib/App.svelte": {
+			"hash": "b468dddeb9e2"
+		},
+		"tutorial/01-svelte/05-events/03-capturing/index.md": {
+			"hash": "4fb8969fa7d9"
+		},
+		"tutorial/01-svelte/05-events/04-component-events/+assets/app-a/src/lib/App.svelte": {
+			"hash": "afde915ed74a"
+		},
+		"tutorial/01-svelte/05-events/04-component-events/+assets/app-a/src/lib/Stepper.svelte": {
+			"hash": "db5d32b8c947"
+		},
+		"tutorial/01-svelte/05-events/04-component-events/+assets/app-b/src/lib/App.svelte": {
+			"hash": "0fc63e1dc3bf"
+		},
+		"tutorial/01-svelte/05-events/04-component-events/+assets/app-b/src/lib/Stepper.svelte": {
+			"hash": "a141fc161e46"
+		},
+		"tutorial/01-svelte/05-events/04-component-events/index.md": {
+			"hash": "d823da744f26"
+		},
+		"tutorial/01-svelte/05-events/05-spreading-events/+assets/app-a/src/lib/App.svelte": {
+			"hash": "c7d188d7afb3"
+		},
+		"tutorial/01-svelte/05-events/05-spreading-events/+assets/app-a/src/lib/BigRedButton.svelte": {
+			"hash": "b3da2533d83b"
+		},
+		"tutorial/01-svelte/05-events/05-spreading-events/+assets/app-a/src/lib/horn.mp3": {
+			"hash": "865ee62b50a9"
+		},
+		"tutorial/01-svelte/05-events/05-spreading-events/+assets/app-b/src/lib/BigRedButton.svelte": {
+			"hash": "f96ab83673c9"
+		},
+		"tutorial/01-svelte/05-events/05-spreading-events/index.md": {
+			"hash": "d924f1969126"
+		},
+		"tutorial/01-svelte/05-events/index.md": {
+			"hash": "c18c53a71dd1"
+		},
+		"tutorial/01-svelte/06-bindings/01-text-inputs/+assets/app-a/src/lib/App.svelte": {
+			"hash": "32a5d69c85cf"
+		},
+		"tutorial/01-svelte/06-bindings/01-text-inputs/+assets/app-b/src/lib/App.svelte": {
+			"hash": "ddc6f496db0f"
+		},
+		"tutorial/01-svelte/06-bindings/01-text-inputs/index.md": {
+			"hash": "7c2c31c9867a"
+		},
+		"tutorial/01-svelte/06-bindings/02-numeric-inputs/+assets/app-a/src/lib/App.svelte": {
+			"hash": "e07dd6967f84"
+		},
+		"tutorial/01-svelte/06-bindings/02-numeric-inputs/+assets/app-b/src/lib/App.svelte": {
+			"hash": "0710566ed13b"
+		},
+		"tutorial/01-svelte/06-bindings/02-numeric-inputs/index.md": {
+			"hash": "ed7fc38db32e"
+		},
+		"tutorial/01-svelte/06-bindings/03-checkbox-inputs/+assets/app-a/src/lib/App.svelte": {
+			"hash": "c3eb45aabcd9"
+		},
+		"tutorial/01-svelte/06-bindings/03-checkbox-inputs/+assets/app-b/src/lib/App.svelte": {
+			"hash": "8f5fb9c7df19"
+		},
+		"tutorial/01-svelte/06-bindings/03-checkbox-inputs/index.md": {
+			"hash": "9612010518cc"
+		},
+		"tutorial/01-svelte/06-bindings/04-select-bindings/+assets/app-a/src/lib/App.svelte": {
+			"hash": "2d97f8d76d40"
+		},
+		"tutorial/01-svelte/06-bindings/04-select-bindings/+assets/app-b/src/lib/App.svelte": {
+			"hash": "aa8680f2063b"
+		},
+		"tutorial/01-svelte/06-bindings/04-select-bindings/index.md": {
+			"hash": "b52c306e897c"
+		},
+		"tutorial/01-svelte/06-bindings/05-group-inputs/+assets/app-a/src/lib/App.svelte": {
+			"hash": "0a8e62b2040b"
+		},
+		"tutorial/01-svelte/06-bindings/05-group-inputs/+assets/app-b/src/lib/App.svelte": {
+			"hash": "38dbfe80584e"
+		},
+		"tutorial/01-svelte/06-bindings/05-group-inputs/index.md": {
+			"hash": "3575d5d4e537"
+		},
+		"tutorial/01-svelte/06-bindings/06-multiple-select-bindings/+assets/app-b/src/lib/App.svelte": {
+			"hash": "aa7501466aba"
+		},
+		"tutorial/01-svelte/06-bindings/06-multiple-select-bindings/index.md": {
+			"hash": "a86a03bfe4a2"
+		},
+		"tutorial/01-svelte/06-bindings/07-textarea-inputs/+assets/app-a/package.json": {
+			"hash": "0223b59cd261"
+		},
+		"tutorial/01-svelte/06-bindings/07-textarea-inputs/+assets/app-a/src/lib/App.svelte": {
+			"hash": "8e739e3af9a4"
+		},
+		"tutorial/01-svelte/06-bindings/07-textarea-inputs/+assets/app-b/src/lib/App.svelte": {
+			"hash": "8922a9b59602"
+		},
+		"tutorial/01-svelte/06-bindings/07-textarea-inputs/index.md": {
+			"hash": "1dc2948a403d"
+		},
+		"tutorial/01-svelte/06-bindings/index.md": {
+			"hash": "5225b1464e7e"
+		},
+		"tutorial/01-svelte/07-classes-and-styles/01-classes/+assets/app-a/src/lib/App.svelte": {
+			"hash": "43e5bf8edc4c"
+		},
+		"tutorial/01-svelte/07-classes-and-styles/01-classes/+assets/app-a/src/lib/svelte-logo.svg": {
+			"hash": "1de3be29b224"
+		},
+		"tutorial/01-svelte/07-classes-and-styles/01-classes/+assets/app-b/src/lib/App.svelte": {
+			"hash": "7f30155b0f0a"
+		},
+		"tutorial/01-svelte/07-classes-and-styles/01-classes/index.md": {
+			"hash": "4703f0ef46de"
+		},
+		"tutorial/01-svelte/07-classes-and-styles/02-styles/+assets/app-a/src/lib/App.svelte": {
+			"hash": "29e98da24576"
+		},
+		"tutorial/01-svelte/07-classes-and-styles/02-styles/+assets/app-a/src/lib/svelte-logo.svg": {
+			"hash": "1de3be29b224"
+		},
+		"tutorial/01-svelte/07-classes-and-styles/02-styles/+assets/app-b/src/lib/App.svelte": {
+			"hash": "dddb2f596db0"
+		},
+		"tutorial/01-svelte/07-classes-and-styles/02-styles/index.md": {
+			"hash": "b7e2209f599d"
+		},
+		"tutorial/01-svelte/07-classes-and-styles/03-component-styles/+assets/app-a/src/lib/App.svelte": {
+			"hash": "32dd8a337add"
+		},
+		"tutorial/01-svelte/07-classes-and-styles/03-component-styles/+assets/app-a/src/lib/Box.svelte": {
+			"hash": "2787d2822853"
+		},
+		"tutorial/01-svelte/07-classes-and-styles/03-component-styles/+assets/app-b/src/lib/App.svelte": {
+			"hash": "a943e4f7395e"
+		},
+		"tutorial/01-svelte/07-classes-and-styles/03-component-styles/+assets/app-b/src/lib/Box.svelte": {
+			"hash": "7034a3a8f64f"
+		},
+		"tutorial/01-svelte/07-classes-and-styles/03-component-styles/index.md": {
+			"hash": "643a57e18262"
+		},
+		"tutorial/01-svelte/07-classes-and-styles/index.md": {
+			"hash": "b106ada7fb8b"
+		},
+		"tutorial/01-svelte/08-attachments/01-attach/+assets/app-a/src/lib/App.svelte": {
+			"hash": "1b20042e1f9b"
+		},
+		"tutorial/01-svelte/08-attachments/01-attach/+assets/app-a/src/lib/attachments.svelte.js": {
+			"hash": "1e47ec3eec9b"
+		},
+		"tutorial/01-svelte/08-attachments/01-attach/+assets/app-a/src/lib/Canvas.svelte": {
+			"hash": "9a5e4fe228b5"
+		},
+		"tutorial/01-svelte/08-attachments/01-attach/+assets/app-b/src/lib/App.svelte": {
+			"hash": "913e6b9ef671"
+		},
+		"tutorial/01-svelte/08-attachments/01-attach/+assets/app-b/src/lib/attachments.svelte.js": {
+			"hash": "523b7f7a1c53"
+		},
+		"tutorial/01-svelte/08-attachments/01-attach/index.md": {
+			"hash": "37d03046472c"
+		},
+		"tutorial/01-svelte/08-attachments/02-attachment-factories/+assets/app-a/package.json": {
+			"hash": "fe27182af435"
+		},
+		"tutorial/01-svelte/08-attachments/02-attachment-factories/+assets/app-a/src/lib/App.svelte": {
+			"hash": "d0ac005a64a7"
+		},
+		"tutorial/01-svelte/08-attachments/02-attachment-factories/+assets/app-b/src/lib/App.svelte": {
+			"hash": "6181f95a20d1"
+		},
+		"tutorial/01-svelte/08-attachments/02-attachment-factories/index.md": {
+			"hash": "55042e399334"
+		},
+		"tutorial/01-svelte/08-attachments/index.md": {
+			"hash": "cefa0b433423"
+		},
+		"tutorial/01-svelte/09-transitions/01-transition/+assets/app-a/src/lib/App.svelte": {
+			"hash": "d1ddc0b235a8"
+		},
+		"tutorial/01-svelte/09-transitions/01-transition/+assets/app-b/src/lib/App.svelte": {
+			"hash": "b67ca5dd21da"
+		},
+		"tutorial/01-svelte/09-transitions/01-transition/index.md": {
+			"hash": "c6448fd48644"
+		},
+		"tutorial/01-svelte/09-transitions/02-adding-parameters-to-transitions/+assets/app-b/src/lib/App.svelte": {
+			"hash": "3c6dc7f84478"
+		},
+		"tutorial/01-svelte/09-transitions/02-adding-parameters-to-transitions/index.md": {
+			"hash": "e86bbf64ac23"
+		},
+		"tutorial/01-svelte/09-transitions/03-in-and-out/+assets/app-b/src/lib/App.svelte": {
+			"hash": "16727dd7cee7"
+		},
+		"tutorial/01-svelte/09-transitions/03-in-and-out/index.md": {
+			"hash": "3d7c24c25d73"
+		},
+		"tutorial/01-svelte/09-transitions/04-custom-css-transitions/+assets/app-a/src/lib/App.svelte": {
+			"hash": "593d842298be"
+		},
+		"tutorial/01-svelte/09-transitions/04-custom-css-transitions/+assets/app-b/src/lib/App.svelte": {
+			"hash": "b0889a44b038"
+		},
+		"tutorial/01-svelte/09-transitions/04-custom-css-transitions/index.md": {
+			"hash": "ee866dce7bcb"
+		},
+		"tutorial/01-svelte/09-transitions/05-custom-js-transitions/+assets/app-a/src/lib/App.svelte": {
+			"hash": "93ff13d9484f"
+		},
+		"tutorial/01-svelte/09-transitions/05-custom-js-transitions/+assets/app-b/src/lib/App.svelte": {
+			"hash": "8b01432154a0"
+		},
+		"tutorial/01-svelte/09-transitions/05-custom-js-transitions/index.md": {
+			"hash": "f917fccde580"
+		},
+		"tutorial/01-svelte/09-transitions/06-transition-events/+assets/app-a/src/lib/App.svelte": {
+			"hash": "4471e9905c68"
+		},
+		"tutorial/01-svelte/09-transitions/06-transition-events/+assets/app-b/src/lib/App.svelte": {
+			"hash": "1db0df3c8fa1"
+		},
+		"tutorial/01-svelte/09-transitions/06-transition-events/index.md": {
+			"hash": "a717e557ea5a"
+		},
+		"tutorial/01-svelte/09-transitions/07-global-transitions/+assets/app-a/src/lib/App.svelte": {
+			"hash": "fdf5ea6f4d8f"
+		},
+		"tutorial/01-svelte/09-transitions/07-global-transitions/+assets/app-b/src/lib/App.svelte": {
+			"hash": "b59d192c3866"
+		},
+		"tutorial/01-svelte/09-transitions/07-global-transitions/index.md": {
+			"hash": "65e58770ee6d"
+		},
+		"tutorial/01-svelte/09-transitions/08-key-blocks/+assets/app-a/src/lib/App.svelte": {
+			"hash": "d9d304ec945a"
+		},
+		"tutorial/01-svelte/09-transitions/08-key-blocks/+assets/app-a/src/lib/loading-messages.js": {
+			"hash": "db83845ef302"
+		},
+		"tutorial/01-svelte/09-transitions/08-key-blocks/+assets/app-a/src/lib/transition.js": {
+			"hash": "5bcf9b1d76f9"
+		},
+		"tutorial/01-svelte/09-transitions/08-key-blocks/+assets/app-b/src/lib/App.svelte": {
+			"hash": "0a6fb5cb341c"
+		},
+		"tutorial/01-svelte/09-transitions/08-key-blocks/index.md": {
+			"hash": "334bdb1dc538"
+		},
+		"tutorial/01-svelte/09-transitions/index.md": {
+			"hash": "c517555defce"
+		},
+		"tutorial/01-svelte/index.md": {
+			"hash": "8f0d70d58965"
+		},
+		"tutorial/02-advanced-svelte/+assets/src/routes/+error.svelte": {
+			"hash": "66b599d0d41f"
+		},
+		"tutorial/02-advanced-svelte/+assets/src/routes/+layout.js": {
+			"hash": "f21b64d615df"
+		},
+		"tutorial/02-advanced-svelte/+assets/src/routes/+page.svelte": {
+			"hash": "b614d6d1eec5"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/01-raw-state/+assets/app-a/src/lib/App.svelte": {
+			"hash": "57b34d7f2226"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/01-raw-state/+assets/app-a/src/lib/data.js": {
+			"hash": "f711a3627f0f"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/01-raw-state/+assets/app-a/src/lib/utils.js": {
+			"hash": "cda7d605a173"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/01-raw-state/+assets/app-b/src/lib/App.svelte": {
+			"hash": "f976496a4cd1"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/01-raw-state/index.md": {
+			"hash": "155c6c516c07"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/02-reactive-classes/+assets/app-a/src/lib/App.svelte": {
+			"hash": "57dc02a6d45b"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/02-reactive-classes/+assets/app-b/src/lib/App.svelte": {
+			"hash": "5cac2df737fa"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/02-reactive-classes/index.md": {
+			"hash": "d7f324fe6491"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/03-getters-and-setters/+assets/app-b/src/lib/App.svelte": {
+			"hash": "bf71c0672fec"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/03-getters-and-setters/index.md": {
+			"hash": "edee0e660562"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/04-reactive-builtins/+assets/app-a/src/lib/App.svelte": {
+			"hash": "1e0324b00c6c"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/04-reactive-builtins/+assets/app-b/src/lib/App.svelte": {
+			"hash": "80f4c8cb5122"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/04-reactive-builtins/index.md": {
+			"hash": "43da0ba1f1cf"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/05-stores/+assets/app-a/src/lib/App.svelte": {
+			"hash": "aa69ed586de3"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/05-stores/+assets/app-a/src/lib/Counter.svelte": {
+			"hash": "bbf73ef2e087"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/05-stores/+assets/app-a/src/lib/shared.js": {
+			"hash": "cbbb6640a3eb"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/05-stores/+assets/app-b/src/lib/Counter.svelte": {
+			"hash": "2ed4a4ebf6cc"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/05-stores/+assets/app-b/src/lib/shared.js": {
+			"hash": "ba5331f9b55a"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/05-stores/index.md": {
+			"hash": "042d1fa895a2"
+		},
+		"tutorial/02-advanced-svelte/01-advanced-reactivity/index.md": {
+			"hash": "f68aea3efdf5"
+		},
+		"tutorial/02-advanced-svelte/02-snippets/01-snippets-and-render-tags/+assets/app-a/src/lib/App.svelte": {
+			"hash": "c189c0778b24"
+		},
+		"tutorial/02-advanced-svelte/02-snippets/01-snippets-and-render-tags/+assets/app-b/src/lib/App.svelte": {
+			"hash": "c5779c57937c"
+		},
+		"tutorial/02-advanced-svelte/02-snippets/01-snippets-and-render-tags/index.md": {
+			"hash": "c13c06de4109"
+		},
+		"tutorial/02-advanced-svelte/02-snippets/02-passing-snippets/+assets/app-a/src/lib/App.svelte": {
+			"hash": "e54cb601e6d1"
+		},
+		"tutorial/02-advanced-svelte/02-snippets/02-passing-snippets/+assets/app-a/src/lib/data.js": {
+			"hash": "5a6dd0daf581"
+		},
+		"tutorial/02-advanced-svelte/02-snippets/02-passing-snippets/+assets/app-a/src/lib/FilteredList.svelte": {
+			"hash": "fe810e9be602"
+		},
+		"tutorial/02-advanced-svelte/02-snippets/02-passing-snippets/+assets/app-b/src/lib/App.svelte": {
+			"hash": "b4e35e8498f6"
+		},
+		"tutorial/02-advanced-svelte/02-snippets/02-passing-snippets/+assets/app-b/src/lib/FilteredList.svelte": {
+			"hash": "9c0f80219951"
+		},
+		"tutorial/02-advanced-svelte/02-snippets/02-passing-snippets/index.md": {
+			"hash": "9e345f2d8ccb"
+		},
+		"tutorial/02-advanced-svelte/02-snippets/03-implicit-snippet-props/+assets/app-b/src/lib/App.svelte": {
+			"hash": "f1e4146e20ab"
+		},
+		"tutorial/02-advanced-svelte/02-snippets/03-implicit-snippet-props/+assets/app-b/src/lib/FilteredList.svelte": {
+			"hash": "a67479d227b2"
+		},
+		"tutorial/02-advanced-svelte/02-snippets/03-implicit-snippet-props/index.md": {
+			"hash": "5d6041d4934b"
+		},
+		"tutorial/02-advanced-svelte/02-snippets/index.md": {
+			"hash": "2941c062b19a"
+		},
+		"tutorial/02-advanced-svelte/03-motion/01-tweens/+assets/app-a/src/lib/App.svelte": {
+			"hash": "dfff4cfe9b78"
+		},
+		"tutorial/02-advanced-svelte/03-motion/01-tweens/+assets/app-b/src/lib/App.svelte": {
+			"hash": "6641988a8d87"
+		},
+		"tutorial/02-advanced-svelte/03-motion/01-tweens/index.md": {
+			"hash": "5e2b14f8f432"
+		},
+		"tutorial/02-advanced-svelte/03-motion/02-springs/+assets/app-a/src/lib/App.svelte": {
+			"hash": "e849811659ba"
+		},
+		"tutorial/02-advanced-svelte/03-motion/02-springs/+assets/app-b/src/lib/App.svelte": {
+			"hash": "c22222e68394"
+		},
+		"tutorial/02-advanced-svelte/03-motion/02-springs/index.md": {
+			"hash": "56c84154b1b3"
+		},
+		"tutorial/02-advanced-svelte/03-motion/index.md": {
+			"hash": "6801182822ec"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/01-contenteditable-bindings/+assets/app-a/src/lib/App.svelte": {
+			"hash": "8768883e076a"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/01-contenteditable-bindings/+assets/app-b/src/lib/App.svelte": {
+			"hash": "9ccce735cefe"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/01-contenteditable-bindings/index.md": {
+			"hash": "20bb337970a2"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/02-each-block-bindings/+assets/app-a/src/lib/App.svelte": {
+			"hash": "a4b785e80f7c"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/02-each-block-bindings/+assets/app-b/src/lib/App.svelte": {
+			"hash": "b8e06520b378"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/02-each-block-bindings/index.md": {
+			"hash": "91f2e9f151fe"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/03-media-elements/+assets/app-a/src/lib/App.svelte": {
+			"hash": "8dd460969f65"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/03-media-elements/+assets/app-a/src/lib/AudioPlayer.svelte": {
+			"hash": "5e2d43c48d7a"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/03-media-elements/+assets/app-a/src/lib/pause.svg": {
+			"hash": "8ea448761453"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/03-media-elements/+assets/app-a/src/lib/play.svg": {
+			"hash": "65d9200abd04"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/03-media-elements/+assets/app-a/src/lib/tracks.js": {
+			"hash": "44488a0919c3"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/03-media-elements/+assets/app-b/src/lib/AudioPlayer.svelte": {
+			"hash": "d2281e4a6d5d"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/03-media-elements/index.md": {
+			"hash": "396542bf6e6e"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/04-dimensions/+assets/app-a/src/lib/App.svelte": {
+			"hash": "4213ca2d919d"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/04-dimensions/+assets/app-b/src/lib/App.svelte": {
+			"hash": "8c75c180d325"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/04-dimensions/index.md": {
+			"hash": "8764ab96c57f"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/05-bind-this/+assets/app-a/src/lib/App.svelte": {
+			"hash": "150c890bc9ba"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/05-bind-this/+assets/app-a/src/lib/gradient.js": {
+			"hash": "9ec054ab3711"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/05-bind-this/+assets/app-a/src/lib/svelte-logo-mask.svg": {
+			"hash": "49cfffefeb7f"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/05-bind-this/+assets/app-b/src/lib/App.svelte": {
+			"hash": "5c994d2a91dc"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/05-bind-this/index.md": {
+			"hash": "34367ceeb665"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/06-component-bindings/+assets/app-a/src/lib/App.svelte": {
+			"hash": "5ebb20688dce"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/06-component-bindings/+assets/app-a/src/lib/Keypad.svelte": {
+			"hash": "1b1e888200b0"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/06-component-bindings/+assets/app-b/src/lib/App.svelte": {
+			"hash": "c432cfa04d94"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/06-component-bindings/+assets/app-b/src/lib/Keypad.svelte": {
+			"hash": "4a4d0ce7b24c"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/06-component-bindings/index.md": {
+			"hash": "47a090370970"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/07-component-this/+assets/app-a/src/lib/App.svelte": {
+			"hash": "913e6b9ef671"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/07-component-this/+assets/app-a/src/lib/attachments.svelte.js": {
+			"hash": "523b7f7a1c53"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/07-component-this/+assets/app-a/src/lib/Canvas.svelte": {
+			"hash": "e70f07bd36ba"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/07-component-this/+assets/app-b/src/lib/App.svelte": {
+			"hash": "65bbc9a2fe0f"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/07-component-this/+assets/app-b/src/lib/Canvas.svelte": {
+			"hash": "a4ab317c9b04"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/07-component-this/index.md": {
+			"hash": "51a75f70d4c4"
+		},
+		"tutorial/02-advanced-svelte/04-advanced-bindings/index.md": {
+			"hash": "93459fb77ea3"
+		},
+		"tutorial/02-advanced-svelte/05-advanced-transitions/01-deferred-transitions/+assets/app-a/src/lib/App.svelte": {
+			"hash": "02b305c708be"
+		},
+		"tutorial/02-advanced-svelte/05-advanced-transitions/01-deferred-transitions/+assets/app-a/src/lib/remove.svg": {
+			"hash": "8d4fe969c62c"
+		},
+		"tutorial/02-advanced-svelte/05-advanced-transitions/01-deferred-transitions/+assets/app-a/src/lib/TodoList.svelte": {
+			"hash": "7ff0e16b8e4c"
+		},
+		"tutorial/02-advanced-svelte/05-advanced-transitions/01-deferred-transitions/+assets/app-a/src/lib/transition.js": {
+			"hash": "51027ae55aaf"
+		},
+		"tutorial/02-advanced-svelte/05-advanced-transitions/01-deferred-transitions/+assets/app-b/src/lib/TodoList.svelte": {
+			"hash": "66da03e313eb"
+		},
+		"tutorial/02-advanced-svelte/05-advanced-transitions/01-deferred-transitions/index.md": {
+			"hash": "74e236c5cbba"
+		},
+		"tutorial/02-advanced-svelte/05-advanced-transitions/02-animations/+assets/app-b/src/lib/TodoList.svelte": {
+			"hash": "30bed89caef3"
+		},
+		"tutorial/02-advanced-svelte/05-advanced-transitions/02-animations/index.md": {
+			"hash": "915805440497"
+		},
+		"tutorial/02-advanced-svelte/05-advanced-transitions/index.md": {
+			"hash": "3f436218d7e4"
+		},
+		"tutorial/02-advanced-svelte/06-context/01-context-api/+assets/app-a/src/lib/App.svelte": {
+			"hash": "e7ae9fca596c"
+		},
+		"tutorial/02-advanced-svelte/06-context/01-context-api/+assets/app-a/src/lib/Canvas.svelte": {
+			"hash": "3a49c8bc87d8"
+		},
+		"tutorial/02-advanced-svelte/06-context/01-context-api/+assets/app-a/src/lib/Square.svelte": {
+			"hash": "554c68575e3b"
+		},
+		"tutorial/02-advanced-svelte/06-context/01-context-api/+assets/app-b/src/lib/App.svelte": {
+			"hash": "5c5c31efb554"
+		},
+		"tutorial/02-advanced-svelte/06-context/01-context-api/+assets/app-b/src/lib/Canvas.svelte": {
+			"hash": "43c4d8008ef0"
+		},
+		"tutorial/02-advanced-svelte/06-context/01-context-api/+assets/app-b/src/lib/Square.svelte": {
+			"hash": "52484d7e9415"
+		},
+		"tutorial/02-advanced-svelte/06-context/01-context-api/index.md": {
+			"hash": "3ec170a44aa5"
+		},
+		"tutorial/02-advanced-svelte/06-context/index.md": {
+			"hash": "069145882487"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/01-svelte-window/+assets/app-a/src/lib/App.svelte": {
+			"hash": "af3cbf7dc35e"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/01-svelte-window/+assets/app-b/src/lib/App.svelte": {
+			"hash": "13f52a123afc"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/01-svelte-window/index.md": {
+			"hash": "0403e4987460"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/02-svelte-window-bindings/+assets/app-a/src/lib/App.svelte": {
+			"hash": "4d6cbb4237f1"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/02-svelte-window-bindings/+assets/app-a/src/lib/deepsea.webp": {
+			"hash": "1c17139f0779"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/02-svelte-window-bindings/+assets/app-b/src/lib/App.svelte": {
+			"hash": "9eaa2851edef"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/02-svelte-window-bindings/index.md": {
+			"hash": "76b487c896da"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/03-svelte-document/+assets/app-a/src/lib/App.svelte": {
+			"hash": "40de231f280d"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/03-svelte-document/+assets/app-b/src/lib/App.svelte": {
+			"hash": "b183b876047e"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/03-svelte-document/index.md": {
+			"hash": "de12ac90d98c"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/04-svelte-body/+assets/app-a/src/lib/App.svelte": {
+			"hash": "676dd4c39e46"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/04-svelte-body/+assets/app-a/src/lib/kitten.png": {
+			"hash": "c647c66f7053"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/04-svelte-body/+assets/app-b/src/lib/App.svelte": {
+			"hash": "e9cb43674c99"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/04-svelte-body/index.md": {
+			"hash": "8bf784a97b25"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/05-svelte-head/+assets/app-a/src/lib/App.svelte": {
+			"hash": "0f73fca507cc"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/05-svelte-head/+assets/app-b/src/lib/App.svelte": {
+			"hash": "4260b27c2888"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/05-svelte-head/index.md": {
+			"hash": "a119727da207"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/06-svelte-element/+assets/app-a/src/lib/App.svelte": {
+			"hash": "c455f1cd2834"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/06-svelte-element/+assets/app-b/src/lib/App.svelte": {
+			"hash": "3920fb563d82"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/06-svelte-element/index.md": {
+			"hash": "3bdb623504f7"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/07-svelte-boundary/+assets/app-a/src/lib/App.svelte": {
+			"hash": "932367324263"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/07-svelte-boundary/+assets/app-a/src/lib/FlakyComponent.svelte": {
+			"hash": "68c272c6b5b1"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/07-svelte-boundary/+assets/app-b/src/lib/App.svelte": {
+			"hash": "3fbd93b9649c"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/07-svelte-boundary/index.md": {
+			"hash": "a437262886cf"
+		},
+		"tutorial/02-advanced-svelte/07-special-elements/index.md": {
+			"hash": "53b722cca7ac"
+		},
+		"tutorial/02-advanced-svelte/08-script-module/01-sharing-code/+assets/app-a/src/lib/App.svelte": {
+			"hash": "00ab03023dd2"
+		},
+		"tutorial/02-advanced-svelte/08-script-module/01-sharing-code/+assets/app-a/src/lib/AudioPlayer.svelte": {
+			"hash": "d2281e4a6d5d"
+		},
+		"tutorial/02-advanced-svelte/08-script-module/01-sharing-code/+assets/app-a/src/lib/pause.svg": {
+			"hash": "8ea448761453"
+		},
+		"tutorial/02-advanced-svelte/08-script-module/01-sharing-code/+assets/app-a/src/lib/play.svg": {
+			"hash": "65d9200abd04"
+		},
+		"tutorial/02-advanced-svelte/08-script-module/01-sharing-code/+assets/app-a/src/lib/tracks.js": {
+			"hash": "44488a0919c3"
+		},
+		"tutorial/02-advanced-svelte/08-script-module/01-sharing-code/+assets/app-b/src/lib/AudioPlayer.svelte": {
+			"hash": "b6da88c863d3"
+		},
+		"tutorial/02-advanced-svelte/08-script-module/01-sharing-code/index.md": {
+			"hash": "f0b0103f06f6"
+		},
+		"tutorial/02-advanced-svelte/08-script-module/02-module-exports/+assets/app-b/src/lib/App.svelte": {
+			"hash": "1ca3bc880165"
+		},
+		"tutorial/02-advanced-svelte/08-script-module/02-module-exports/+assets/app-b/src/lib/AudioPlayer.svelte": {
+			"hash": "3d75f0075105"
+		},
+		"tutorial/02-advanced-svelte/08-script-module/02-module-exports/index.md": {
+			"hash": "dddfc9879bc7"
+		},
+		"tutorial/02-advanced-svelte/08-script-module/index.md": {
+			"hash": "d9f7e5f1ed99"
+		},
+		"tutorial/02-advanced-svelte/09-next-steps/01-congratulations/+assets/app-a/src/lib/App.svelte": {
+			"hash": "8b1d53f67766"
+		},
+		"tutorial/02-advanced-svelte/09-next-steps/01-congratulations/index.md": {
+			"hash": "30a3f7203b29"
+		},
+		"tutorial/02-advanced-svelte/09-next-steps/index.md": {
+			"hash": "1e0c446021ab"
+		},
+		"tutorial/02-advanced-svelte/index.md": {
+			"hash": "402d6af74c6e"
+		},
+		"tutorial/02-advanced-svelte/xx-currently-unused/01-debug/+assets/app-a/src/lib/App.svelte": {
+			"hash": "efd1a2a47c6e"
+		},
+		"tutorial/02-advanced-svelte/xx-currently-unused/01-debug/+assets/app-b/src/lib/App.svelte": {
+			"hash": "74a153845105"
+		},
+		"tutorial/02-advanced-svelte/xx-currently-unused/01-debug/index.md": {
+			"hash": "5b12ef73c600"
+		},
+		"tutorial/02-advanced-svelte/xx-currently-unused/01-svelte-self/+assets/app-a/src/lib/App.svelte": {
+			"hash": "77439d961e8c"
+		},
+		"tutorial/02-advanced-svelte/xx-currently-unused/01-svelte-self/+assets/app-a/src/lib/data.js": {
+			"hash": "04559d94b20a"
+		},
+		"tutorial/02-advanced-svelte/xx-currently-unused/01-svelte-self/+assets/app-a/src/lib/File.svelte": {
+			"hash": "e403deb692b7"
+		},
+		"tutorial/02-advanced-svelte/xx-currently-unused/01-svelte-self/+assets/app-a/src/lib/Folder.svelte": {
+			"hash": "5dc7dca44612"
+		},
+		"tutorial/02-advanced-svelte/xx-currently-unused/01-svelte-self/+assets/app-b/src/lib/Folder.svelte": {
+			"hash": "fa6cd1603512"
+		},
+		"tutorial/02-advanced-svelte/xx-currently-unused/01-svelte-self/index.md": {
+			"hash": "38a2b57e53d9"
+		},
+		"tutorial/03-sveltekit/01-concepts/01-introducing-sveltekit/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "26d6e1b40ec3"
+		},
+		"tutorial/03-sveltekit/01-concepts/01-introducing-sveltekit/index.md": {
+			"hash": "be729ac250ec"
+		},
+		"tutorial/03-sveltekit/01-concepts/index.md": {
+			"hash": "cdc4c2c757c5"
+		},
+		"tutorial/03-sveltekit/02-routing/01-pages/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "6bb8eda46723"
+		},
+		"tutorial/03-sveltekit/02-routing/01-pages/+assets/app-b/src/routes/about/+page.svelte": {
+			"hash": "1291b4a6b4f7"
+		},
+		"tutorial/03-sveltekit/02-routing/01-pages/index.md": {
+			"hash": "e7532f0f4b27"
+		},
+		"tutorial/03-sveltekit/02-routing/02-layouts/+assets/app-b/src/routes/+layout.svelte": {
+			"hash": "a383db459d8e"
+		},
+		"tutorial/03-sveltekit/02-routing/02-layouts/+assets/app-b/src/routes/+page.svelte": {
+			"hash": "a65aef49f48c"
+		},
+		"tutorial/03-sveltekit/02-routing/02-layouts/+assets/app-b/src/routes/about/+page.svelte": {
+			"hash": "aafeea7e29dc"
+		},
+		"tutorial/03-sveltekit/02-routing/02-layouts/index.md": {
+			"hash": "464fc680bce9"
+		},
+		"tutorial/03-sveltekit/02-routing/03-params/+assets/app-a/src/routes/+layout.svelte": {
+			"hash": "d2d5ca319264"
+		},
+		"tutorial/03-sveltekit/02-routing/03-params/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "e80696612aa5"
+		},
+		"tutorial/03-sveltekit/02-routing/03-params/+assets/app-a/src/routes/blog/+page.svelte": {
+			"hash": "573d25fae242"
+		},
+		"tutorial/03-sveltekit/02-routing/03-params/+assets/app-b/src/routes/blog/[slug]/+page.svelte": {
+			"hash": "7bc6ab081992"
+		},
+		"tutorial/03-sveltekit/02-routing/03-params/index.md": {
+			"hash": "2be9a55bf375"
+		},
+		"tutorial/03-sveltekit/02-routing/index.md": {
+			"hash": "0132142b46db"
+		},
+		"tutorial/03-sveltekit/03-loading-data/01-page-data/+assets/app-a/src/routes/+layout.svelte": {
+			"hash": "d2d5ca319264"
+		},
+		"tutorial/03-sveltekit/03-loading-data/01-page-data/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "e80696612aa5"
+		},
+		"tutorial/03-sveltekit/03-loading-data/01-page-data/+assets/app-a/src/routes/blog/[slug]/+layout.svelte": {
+			"hash": "2a5031d59cd3"
+		},
+		"tutorial/03-sveltekit/03-loading-data/01-page-data/+assets/app-a/src/routes/blog/[slug]/+page.svelte": {
+			"hash": "7bc6ab081992"
+		},
+		"tutorial/03-sveltekit/03-loading-data/01-page-data/+assets/app-a/src/routes/blog/+page.svelte": {
+			"hash": "573d25fae242"
+		},
+		"tutorial/03-sveltekit/03-loading-data/01-page-data/+assets/app-a/src/routes/blog/data.js": {
+			"hash": "50b243f7d9ce"
+		},
+		"tutorial/03-sveltekit/03-loading-data/01-page-data/+assets/app-b/src/routes/blog/[slug]/+page.server.js": {
+			"hash": "01137874ee8d"
+		},
+		"tutorial/03-sveltekit/03-loading-data/01-page-data/+assets/app-b/src/routes/blog/[slug]/+page.svelte": {
+			"hash": "dd6721b73e8d"
+		},
+		"tutorial/03-sveltekit/03-loading-data/01-page-data/+assets/app-b/src/routes/blog/+page.server.js": {
+			"hash": "3fe3bf836327"
+		},
+		"tutorial/03-sveltekit/03-loading-data/01-page-data/+assets/app-b/src/routes/blog/+page.svelte": {
+			"hash": "3bf593f123a8"
+		},
+		"tutorial/03-sveltekit/03-loading-data/01-page-data/index.md": {
+			"hash": "6688e8fece07"
+		},
+		"tutorial/03-sveltekit/03-loading-data/02-layout-data/+assets/app-b/src/routes/blog/[slug]/+layout.svelte": {
+			"hash": "607fb54e934f"
+		},
+		"tutorial/03-sveltekit/03-loading-data/02-layout-data/+assets/app-b/src/routes/blog/+layout.server.js": {
+			"hash": "3fe3bf836327"
+		},
+		"tutorial/03-sveltekit/03-loading-data/02-layout-data/+assets/app-b/src/routes/blog/+page.server.js": {
+			"hash": "84a113f866a5"
+		},
+		"tutorial/03-sveltekit/03-loading-data/02-layout-data/index.md": {
+			"hash": "8179e6c2d23e"
+		},
+		"tutorial/03-sveltekit/03-loading-data/index.md": {
+			"hash": "5d100a11f6fc"
+		},
+		"tutorial/03-sveltekit/04-headers-and-cookies/01-headers/+assets/app-a/src/routes/+page.server.js": {
+			"hash": "76356eb28d22"
+		},
+		"tutorial/03-sveltekit/04-headers-and-cookies/01-headers/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "4d9310efa3ff"
+		},
+		"tutorial/03-sveltekit/04-headers-and-cookies/01-headers/+assets/app-b/src/routes/+page.server.js": {
+			"hash": "d4d54fe2cc6b"
+		},
+		"tutorial/03-sveltekit/04-headers-and-cookies/01-headers/index.md": {
+			"hash": "4482ba4034da"
+		},
+		"tutorial/03-sveltekit/04-headers-and-cookies/02-cookies/+assets/app-a/src/routes/+page.server.js": {
+			"hash": "913b5128c3ca"
+		},
+		"tutorial/03-sveltekit/04-headers-and-cookies/02-cookies/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "0aaefad11737"
+		},
+		"tutorial/03-sveltekit/04-headers-and-cookies/02-cookies/+assets/app-b/src/routes/+page.server.js": {
+			"hash": "2e0368b934d4"
+		},
+		"tutorial/03-sveltekit/04-headers-and-cookies/02-cookies/index.md": {
+			"hash": "7f46c07ef391"
+		},
+		"tutorial/03-sveltekit/04-headers-and-cookies/index.md": {
+			"hash": "a926ff785e22"
+		},
+		"tutorial/03-sveltekit/05-shared-modules/01-lib/+assets/app-a/src/lib/message.js": {
+			"hash": "b977a9fe0520"
+		},
+		"tutorial/03-sveltekit/05-shared-modules/01-lib/+assets/app-a/src/routes/+layout.svelte": {
+			"hash": "935e03ae240e"
+		},
+		"tutorial/03-sveltekit/05-shared-modules/01-lib/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "adcd5c003763"
+		},
+		"tutorial/03-sveltekit/05-shared-modules/01-lib/+assets/app-a/src/routes/a/deeply/nested/route/+page.svelte": {
+			"hash": "f37835268ee4"
+		},
+		"tutorial/03-sveltekit/05-shared-modules/01-lib/+assets/app-b/src/routes/+page.svelte": {
+			"hash": "0e7baf37a14b"
+		},
+		"tutorial/03-sveltekit/05-shared-modules/01-lib/+assets/app-b/src/routes/a/deeply/nested/route/+page.svelte": {
+			"hash": "f999b5160ecf"
+		},
+		"tutorial/03-sveltekit/05-shared-modules/01-lib/index.md": {
+			"hash": "023c472f52f5"
+		},
+		"tutorial/03-sveltekit/05-shared-modules/index.md": {
+			"hash": "ad0eed6bd1da"
+		},
+		"tutorial/03-sveltekit/06-forms/01-the-form-element/+assets/app-a/src/lib/server/database.js": {
+			"hash": "755058f38716"
+		},
+		"tutorial/03-sveltekit/06-forms/01-the-form-element/+assets/app-a/src/routes/+page.server.js": {
+			"hash": "1f390c421091"
+		},
+		"tutorial/03-sveltekit/06-forms/01-the-form-element/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "c7bcd70a8ddc"
+		},
+		"tutorial/03-sveltekit/06-forms/01-the-form-element/+assets/app-a/src/routes/remove.svg": {
+			"hash": "8d4fe969c62c"
+		},
+		"tutorial/03-sveltekit/06-forms/01-the-form-element/+assets/app-b/src/routes/+page.server.js": {
+			"hash": "343151c5566d"
+		},
+		"tutorial/03-sveltekit/06-forms/01-the-form-element/+assets/app-b/src/routes/+page.svelte": {
+			"hash": "e4d60358b260"
+		},
+		"tutorial/03-sveltekit/06-forms/01-the-form-element/index.md": {
+			"hash": "9caa10cfa467"
+		},
+		"tutorial/03-sveltekit/06-forms/02-named-form-actions/+assets/app-b/src/routes/+page.server.js": {
+			"hash": "8db1f76d0bcd"
+		},
+		"tutorial/03-sveltekit/06-forms/02-named-form-actions/+assets/app-b/src/routes/+page.svelte": {
+			"hash": "57db7451afa3"
+		},
+		"tutorial/03-sveltekit/06-forms/02-named-form-actions/index.md": {
+			"hash": "276712ebcfba"
+		},
+		"tutorial/03-sveltekit/06-forms/03-form-validation/+assets/app-b/src/lib/server/database.js": {
+			"hash": "4b4acb4682c1"
+		},
+		"tutorial/03-sveltekit/06-forms/03-form-validation/+assets/app-b/src/routes/+page.server.js": {
+			"hash": "2d38239aa1e4"
+		},
+		"tutorial/03-sveltekit/06-forms/03-form-validation/+assets/app-b/src/routes/+page.svelte": {
+			"hash": "be63086662ad"
+		},
+		"tutorial/03-sveltekit/06-forms/03-form-validation/index.md": {
+			"hash": "b23952873fd9"
+		},
+		"tutorial/03-sveltekit/06-forms/04-progressive-enhancement/+assets/app-b/src/routes/+page.svelte": {
+			"hash": "f6e97af74e8a"
+		},
+		"tutorial/03-sveltekit/06-forms/04-progressive-enhancement/index.md": {
+			"hash": "518b5dba7295"
+		},
+		"tutorial/03-sveltekit/06-forms/05-customizing-use-enhance/+assets/app-b/src/routes/+page.server.js": {
+			"hash": "ec431354427f"
+		},
+		"tutorial/03-sveltekit/06-forms/05-customizing-use-enhance/+assets/app-b/src/routes/+page.svelte": {
+			"hash": "614a5c0b08da"
+		},
+		"tutorial/03-sveltekit/06-forms/05-customizing-use-enhance/index.md": {
+			"hash": "8cd5054752b2"
+		},
+		"tutorial/03-sveltekit/06-forms/index.md": {
+			"hash": "79813ac8e405"
+		},
+		"tutorial/03-sveltekit/07-api-routes/01-get-handlers/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "61ec9d1ae5bc"
+		},
+		"tutorial/03-sveltekit/07-api-routes/01-get-handlers/+assets/app-b/src/routes/roll/+server.js": {
+			"hash": "d276bb25b333"
+		},
+		"tutorial/03-sveltekit/07-api-routes/01-get-handlers/index.md": {
+			"hash": "3e709bd3d13e"
+		},
+		"tutorial/03-sveltekit/07-api-routes/02-post-handlers/+assets/app-a/src/lib/server/database.js": {
+			"hash": "013e26d0cfb1"
+		},
+		"tutorial/03-sveltekit/07-api-routes/02-post-handlers/+assets/app-a/src/routes/+page.server.js": {
+			"hash": "11d8ea6c3be9"
+		},
+		"tutorial/03-sveltekit/07-api-routes/02-post-handlers/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "88509e89285f"
+		},
+		"tutorial/03-sveltekit/07-api-routes/02-post-handlers/+assets/app-a/src/routes/remove.svg": {
+			"hash": "8d4fe969c62c"
+		},
+		"tutorial/03-sveltekit/07-api-routes/02-post-handlers/+assets/app-b/src/routes/+page.svelte": {
+			"hash": "d4c62c862831"
+		},
+		"tutorial/03-sveltekit/07-api-routes/02-post-handlers/+assets/app-b/src/routes/todo/+server.js": {
+			"hash": "c4b97103bf39"
+		},
+		"tutorial/03-sveltekit/07-api-routes/02-post-handlers/index.md": {
+			"hash": "f26126b55e37"
+		},
+		"tutorial/03-sveltekit/07-api-routes/03-other-handlers/+assets/app-b/src/routes/+page.svelte": {
+			"hash": "209e60dafc2d"
+		},
+		"tutorial/03-sveltekit/07-api-routes/03-other-handlers/+assets/app-b/src/routes/todo/[id]/+server.js": {
+			"hash": "3a0a5b97bf83"
+		},
+		"tutorial/03-sveltekit/07-api-routes/03-other-handlers/index.md": {
+			"hash": "c9d873b8ea01"
+		},
+		"tutorial/03-sveltekit/07-api-routes/index.md": {
+			"hash": "4ffb311c45d3"
+		},
+		"tutorial/03-sveltekit/08-app-state/01-page-state/+assets/app-a/src/routes/+layout.svelte": {
+			"hash": "308a2191010e"
+		},
+		"tutorial/03-sveltekit/08-app-state/01-page-state/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "a65aef49f48c"
+		},
+		"tutorial/03-sveltekit/08-app-state/01-page-state/+assets/app-a/src/routes/about/+page.svelte": {
+			"hash": "aafeea7e29dc"
+		},
+		"tutorial/03-sveltekit/08-app-state/01-page-state/+assets/app-b/src/routes/+layout.svelte": {
+			"hash": "0c0582570f6d"
+		},
+		"tutorial/03-sveltekit/08-app-state/01-page-state/index.md": {
+			"hash": "804eb6fde3c3"
+		},
+		"tutorial/03-sveltekit/08-app-state/02-navigating-state/+assets/app-a/src/routes/+layout.svelte": {
+			"hash": "0c0582570f6d"
+		},
+		"tutorial/03-sveltekit/08-app-state/02-navigating-state/+assets/app-a/src/routes/+page.server.js": {
+			"hash": "faf1a6293e8d"
+		},
+		"tutorial/03-sveltekit/08-app-state/02-navigating-state/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "a65aef49f48c"
+		},
+		"tutorial/03-sveltekit/08-app-state/02-navigating-state/+assets/app-a/src/routes/about/+page.server.js": {
+			"hash": "faf1a6293e8d"
+		},
+		"tutorial/03-sveltekit/08-app-state/02-navigating-state/+assets/app-a/src/routes/about/+page.svelte": {
+			"hash": "aafeea7e29dc"
+		},
+		"tutorial/03-sveltekit/08-app-state/02-navigating-state/+assets/app-b/src/routes/+layout.svelte": {
+			"hash": "bf0707267338"
+		},
+		"tutorial/03-sveltekit/08-app-state/02-navigating-state/index.md": {
+			"hash": "f709fcee99d3"
+		},
+		"tutorial/03-sveltekit/08-app-state/03-updated-state/+assets/app-a/src/routes/+layout.svelte": {
+			"hash": "0f343078403e"
+		},
+		"tutorial/03-sveltekit/08-app-state/03-updated-state/+assets/app-a/src/routes/+page.server.js": {
+			"hash": "faf1a6293e8d"
+		},
+		"tutorial/03-sveltekit/08-app-state/03-updated-state/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "a65aef49f48c"
+		},
+		"tutorial/03-sveltekit/08-app-state/03-updated-state/+assets/app-a/src/routes/about/+page.server.js": {
+			"hash": "faf1a6293e8d"
+		},
+		"tutorial/03-sveltekit/08-app-state/03-updated-state/+assets/app-a/src/routes/about/+page.svelte": {
+			"hash": "aafeea7e29dc"
+		},
+		"tutorial/03-sveltekit/08-app-state/03-updated-state/+assets/app-a/vite.config.js": {
+			"hash": "6899206f150a"
+		},
+		"tutorial/03-sveltekit/08-app-state/03-updated-state/+assets/app-b/src/routes/+layout.svelte": {
+			"hash": "dc41b847be61"
+		},
+		"tutorial/03-sveltekit/08-app-state/03-updated-state/index.md": {
+			"hash": "01c10d106965"
+		},
+		"tutorial/03-sveltekit/08-app-state/index.md": {
+			"hash": "35511bcb8921"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/01-error-basics/+assets/app-a/src/routes/+layout.svelte": {
+			"hash": "0fdf33fe0fee"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/01-error-basics/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "25bd9226c151"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/01-error-basics/+assets/app-a/src/routes/app/+page.server.js": {
+			"hash": "11c522826b90"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/01-error-basics/+assets/app-a/src/routes/app/+page.svelte": {
+			"hash": "226cb88a7624"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/01-error-basics/+assets/app-a/src/routes/emojis.js": {
+			"hash": "1760dacc839d"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/01-error-basics/+assets/app-a/src/routes/unknown/+page.server.js": {
+			"hash": "e61c8ea79d1c"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/01-error-basics/+assets/app-a/src/routes/unknown/+page.svelte": {
+			"hash": "226cb88a7624"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/01-error-basics/index.md": {
+			"hash": "be9996744ebe"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/02-error-pages/+assets/app-b/src/routes/+error.svelte": {
+			"hash": "dbdf008282f1"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/02-error-pages/+assets/app-b/src/routes/app/+error.svelte": {
+			"hash": "db373985739e"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/02-error-pages/index.md": {
+			"hash": "121e312544a0"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/03-fallback-errors/+assets/app-b/src/error.html": {
+			"hash": "c701b30a18d3"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/03-fallback-errors/+assets/app-b/src/routes/+layout.server.js": {
+			"hash": "008e3f3b1c72"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/03-fallback-errors/index.md": {
+			"hash": "b8c593db3eb8"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/04-custom-error-messages/+assets/app-a/src/hooks.client.js": {
+			"hash": "a78f422fa315"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/04-custom-error-messages/+assets/app-a/src/hooks.server.js": {
+			"hash": "a78f422fa315"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/04-custom-error-messages/+assets/app-a/src/routes/+error.svelte": {
+			"hash": "e6f29978f912"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/04-custom-error-messages/+assets/app-a/src/routes/+layout.svelte": {
+			"hash": "a383db459d8e"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/04-custom-error-messages/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "48bebef7af66"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/04-custom-error-messages/+assets/app-a/src/routes/about/+page.server.js": {
+			"hash": "0d522de91f66"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/04-custom-error-messages/+assets/app-a/src/routes/about/+page.svelte": {
+			"hash": "63ac1f02603d"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/04-custom-error-messages/+assets/app-b/src/hooks.client.js": {
+			"hash": "6cf7ef3dc94f"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/04-custom-error-messages/+assets/app-b/src/hooks.server.js": {
+			"hash": "6cf7ef3dc94f"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/04-custom-error-messages/+assets/app-b/src/routes/+error.svelte": {
+			"hash": "111ecf9371e7"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/04-custom-error-messages/index.md": {
+			"hash": "f1da6ea77555"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/05-redirects/+assets/app-a/src/routes/+layout.svelte": {
+			"hash": "991406ebfeeb"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/05-redirects/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "e80696612aa5"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/05-redirects/+assets/app-a/src/routes/a/+page.svelte": {
+			"hash": "32baabe220d5"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/05-redirects/+assets/app-a/src/routes/b/+page.svelte": {
+			"hash": "579bb97a3d04"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/05-redirects/+assets/app-b/src/routes/a/+page.server.js": {
+			"hash": "7a3af2e7a698"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/05-redirects/index.md": {
+			"hash": "37383c409ba2"
+		},
+		"tutorial/03-sveltekit/09-errors-and-redirects/index.md": {
+			"hash": "a38a8e9ece2a"
+		},
+		"tutorial/03-sveltekit/index.md": {
+			"hash": "b6b41a258657"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/01-handle/+assets/app-a/src/hooks.server.js": {
+			"hash": "943519d294a9"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/01-handle/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "a381f433afb6"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/01-handle/+assets/app-b/src/hooks.server.js": {
+			"hash": "0ad5db062ec1"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/01-handle/index.md": {
+			"hash": "a5f2bb4743a4"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/02-event/+assets/app-a/src/hooks.server.js": {
+			"hash": "943519d294a9"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/02-event/+assets/app-a/src/routes/+page.server.js": {
+			"hash": "455e4e45bdb1"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/02-event/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "9a390c03b9d3"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/02-event/+assets/app-b/src/hooks.server.js": {
+			"hash": "db432f3fe616"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/02-event/+assets/app-b/src/routes/+page.server.js": {
+			"hash": "5d7c5097b1a1"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/02-event/index.md": {
+			"hash": "bc952759b4b2"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/03-handlefetch/+assets/app-a/src/hooks.server.js": {
+			"hash": "a39d8af942f5"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/03-handlefetch/+assets/app-a/src/routes/+page.server.js": {
+			"hash": "69052cc362d2"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/03-handlefetch/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "9a390c03b9d3"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/03-handlefetch/+assets/app-a/src/routes/a/+server.js": {
+			"hash": "48216809c12c"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/03-handlefetch/+assets/app-a/src/routes/b/+server.js": {
+			"hash": "04361c0e4a69"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/03-handlefetch/+assets/app-b/src/hooks.server.js": {
+			"hash": "e8db294ddfb8"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/03-handlefetch/index.md": {
+			"hash": "c6e0dba4cc57"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/04-handleerror/+assets/app-a/src/hooks.server.js": {
+			"hash": "1b2c4b3d2fe7"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/04-handleerror/+assets/app-a/src/routes/+layout.svelte": {
+			"hash": "7f8918c1952e"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/04-handleerror/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "b5f4ea2e4df5"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/04-handleerror/+assets/app-a/src/routes/the-bad-place/+page.server.js": {
+			"hash": "6ab00c88d167"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/04-handleerror/+assets/app-a/src/routes/the-bad-place/+page.svelte": {
+			"hash": "00431349760d"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/04-handleerror/+assets/app-a/src/routes/the-good-place/+page.svelte": {
+			"hash": "f59b0ec44be9"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/04-handleerror/+assets/app-b/src/hooks.server.js": {
+			"hash": "38f76bdc0582"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/04-handleerror/+assets/app-b/src/routes/+error.svelte": {
+			"hash": "3d14e30cf4e0"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/04-handleerror/index.md": {
+			"hash": "4879bc1dead8"
+		},
+		"tutorial/04-advanced-sveltekit/01-hooks/index.md": {
+			"hash": "06a4293e14f0"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/01-page-options/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "b60cc577c99a"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/01-page-options/index.md": {
+			"hash": "d9439db30e36"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/02-ssr/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "0b4e025247fa"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/02-ssr/+assets/app-b/src/routes/+page.server.js": {
+			"hash": "f21b64d615df"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/02-ssr/index.md": {
+			"hash": "4df2f7fd4818"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/03-csr/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "5d9f635225d5"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/03-csr/+assets/app-b/src/routes/+page.server.js": {
+			"hash": "f9849630a5be"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/03-csr/index.md": {
+			"hash": "1c2e6b3e2b4b"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/04-prerender/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "0dd10adc7dbc"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/04-prerender/+assets/app-b/src/routes/+page.server.js": {
+			"hash": "30eec0a0e67c"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/04-prerender/index.md": {
+			"hash": "c4ae3dd4709a"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/05-trailingslash/+assets/app-a/src/routes/+layout.svelte": {
+			"hash": "a0a82e9cbb1f"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/05-trailingslash/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "9bca76309ec8"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/05-trailingslash/+assets/app-a/src/routes/always/+page.svelte": {
+			"hash": "17e60ba5b869"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/05-trailingslash/+assets/app-a/src/routes/ignore/+page.svelte": {
+			"hash": "434507892079"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/05-trailingslash/+assets/app-a/src/routes/never/+page.svelte": {
+			"hash": "a53afb552201"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/05-trailingslash/+assets/app-b/src/routes/always/+page.server.js": {
+			"hash": "460dc4572925"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/05-trailingslash/+assets/app-b/src/routes/ignore/+page.server.js": {
+			"hash": "39e01310b213"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/05-trailingslash/index.md": {
+			"hash": "7467f601b47f"
+		},
+		"tutorial/04-advanced-sveltekit/02-page-options/index.md": {
+			"hash": "b616b07fc08f"
+		},
+		"tutorial/04-advanced-sveltekit/03-link-options/01-preload/+assets/app-a/src/routes/+layout.svelte": {
+			"hash": "b51872f3e5e5"
+		},
+		"tutorial/04-advanced-sveltekit/03-link-options/01-preload/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "b5f4ea2e4df5"
+		},
+		"tutorial/04-advanced-sveltekit/03-link-options/01-preload/+assets/app-a/src/routes/slow-a/+page.server.js": {
+			"hash": "a90a8732dd0d"
+		},
+		"tutorial/04-advanced-sveltekit/03-link-options/01-preload/+assets/app-a/src/routes/slow-a/+page.svelte": {
+			"hash": "6ebc3b359457"
+		},
+		"tutorial/04-advanced-sveltekit/03-link-options/01-preload/+assets/app-a/src/routes/slow-b/+page.server.js": {
+			"hash": "a90a8732dd0d"
+		},
+		"tutorial/04-advanced-sveltekit/03-link-options/01-preload/+assets/app-a/src/routes/slow-b/+page.svelte": {
+			"hash": "6d9ee695ad6a"
+		},
+		"tutorial/04-advanced-sveltekit/03-link-options/01-preload/+assets/app-b/src/routes/+layout.svelte": {
+			"hash": "f3f2540dbfb7"
+		},
+		"tutorial/04-advanced-sveltekit/03-link-options/01-preload/index.md": {
+			"hash": "7d304d573fed"
+		},
+		"tutorial/04-advanced-sveltekit/03-link-options/02-reload/+assets/app-a/src/routes/+layout.svelte": {
+			"hash": "5695fd2b56cb"
+		},
+		"tutorial/04-advanced-sveltekit/03-link-options/02-reload/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "a65aef49f48c"
+		},
+		"tutorial/04-advanced-sveltekit/03-link-options/02-reload/+assets/app-a/src/routes/about/+page.svelte": {
+			"hash": "aafeea7e29dc"
+		},
+		"tutorial/04-advanced-sveltekit/03-link-options/02-reload/+assets/app-b/src/routes/+layout.svelte": {
+			"hash": "a9cc02bc796a"
+		},
+		"tutorial/04-advanced-sveltekit/03-link-options/02-reload/index.md": {
+			"hash": "cfa3a7306e8a"
+		},
+		"tutorial/04-advanced-sveltekit/03-link-options/index.md": {
+			"hash": "b94bcce946a0"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/01-optional-params/+assets/app-a/src/routes/[lang]/+page.server.js": {
+			"hash": "180c2eff9810"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/01-optional-params/+assets/app-a/src/routes/[lang]/+page.svelte": {
+			"hash": "fb8e62be2ed9"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/01-optional-params/+assets/app-a/src/routes/+layout.svelte": {
+			"hash": "06130598e44d"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/01-optional-params/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "aff56047b73a"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/01-optional-params/+assets/app-b/src/routes/[[lang]]/+page.server.js": {
+			"hash": "1f7b67d68021"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/01-optional-params/+assets/app-b/src/routes/[[lang]]/+page.svelte": {
+			"hash": "fb8e62be2ed9"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/01-optional-params/+assets/app-b/src/routes/[lang]/__delete": {
+			"hash": "e3b0c44298fc"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/01-optional-params/+assets/app-b/src/routes/+page.svelte": {
+			"hash": "84a113f866a5"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/01-optional-params/index.md": {
+			"hash": "a56ceeb8902e"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/02-rest-params/+assets/app-a/src/routes/[path]/+page.svelte": {
+			"hash": "c1a65d752e97"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/02-rest-params/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "b3657d6333ab"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/02-rest-params/+assets/app-b/src/routes/[...path]/+page.svelte": {
+			"hash": "c1a65d752e97"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/02-rest-params/+assets/app-b/src/routes/[path]/__delete": {
+			"hash": "e3b0c44298fc"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/02-rest-params/index.md": {
+			"hash": "b0cd53009bde"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/03-param-matchers/+assets/app-a/src/routes/+layout.svelte": {
+			"hash": "c731abaf086e"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/03-param-matchers/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "3b5eef54fc27"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/03-param-matchers/+assets/app-a/src/routes/colors/[color]/+page.svelte": {
+			"hash": "5167a1e9de56"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/03-param-matchers/+assets/app-b/src/params.js": {
+			"hash": "88a3146c0226"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/03-param-matchers/+assets/app-b/src/routes/colors/[color]/__delete": {
+			"hash": "e3b0c44298fc"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/03-param-matchers/+assets/app-b/src/routes/colors/[color=hex]/+page.svelte": {
+			"hash": "5167a1e9de56"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/03-param-matchers/index.md": {
+			"hash": "cab00b6fca00"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/04-route-groups/+assets/app-a/src/routes/+layout.svelte": {
+			"hash": "b7b7fd792e1f"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/04-route-groups/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "acb41ec669c9"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/04-route-groups/+assets/app-a/src/routes/about/+page.svelte": {
+			"hash": "620531ddb113"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/04-route-groups/+assets/app-a/src/routes/account/+page.svelte": {
+			"hash": "4bf488b24981"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/04-route-groups/+assets/app-a/src/routes/app/+page.svelte": {
+			"hash": "aeadcf00d03b"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/04-route-groups/+assets/app-a/src/routes/login/+page.server.js": {
+			"hash": "2d01ebdcd4f9"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/04-route-groups/+assets/app-a/src/routes/login/+page.svelte": {
+			"hash": "0c74d848ed64"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/04-route-groups/+assets/app-a/src/routes/logout/+page.server.js": {
+			"hash": "3e2da9fe4349"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/04-route-groups/+assets/app-b/src/routes/(authed)/+layout.server.js": {
+			"hash": "21731088c12c"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/04-route-groups/+assets/app-b/src/routes/(authed)/+layout.svelte": {
+			"hash": "25e5eab64428"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/04-route-groups/+assets/app-b/src/routes/(authed)/account/+page.svelte": {
+			"hash": "4bf488b24981"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/04-route-groups/+assets/app-b/src/routes/(authed)/app/+page.svelte": {
+			"hash": "aeadcf00d03b"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/04-route-groups/+assets/app-b/src/routes/account/__delete": {
+			"hash": "4bf488b24981"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/04-route-groups/+assets/app-b/src/routes/app/__delete": {
+			"hash": "4bf488b24981"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/04-route-groups/index.md": {
+			"hash": "76229119928b"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/05-breaking-out-of-layouts/+assets/app-a/src/routes/+layout.svelte": {
+			"hash": "cce4ae36b7d0"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/05-breaking-out-of-layouts/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "25bd9226c151"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/05-breaking-out-of-layouts/+assets/app-a/src/routes/a/+layout.svelte": {
+			"hash": "2a991e4faff5"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/05-breaking-out-of-layouts/+assets/app-a/src/routes/a/+page.svelte": {
+			"hash": "32baabe220d5"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/05-breaking-out-of-layouts/+assets/app-a/src/routes/a/b/+layout.svelte": {
+			"hash": "624857957dfc"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/05-breaking-out-of-layouts/+assets/app-a/src/routes/a/b/+page.svelte": {
+			"hash": "579bb97a3d04"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/05-breaking-out-of-layouts/+assets/app-a/src/routes/a/b/c/+layout.svelte": {
+			"hash": "87b34f83e218"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/05-breaking-out-of-layouts/+assets/app-a/src/routes/a/b/c/+page.svelte": {
+			"hash": "c1e753957470"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/05-breaking-out-of-layouts/+assets/app-b/src/routes/a/b/c/+page.svelte": {
+			"hash": "84a113f866a5"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/05-breaking-out-of-layouts/+assets/app-b/src/routes/a/b/c/+page@.svelte": {
+			"hash": "c1e753957470"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/05-breaking-out-of-layouts/index.md": {
+			"hash": "b721e1394b8a"
+		},
+		"tutorial/04-advanced-sveltekit/04-advanced-routing/index.md": {
+			"hash": "120dac385263"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/01-universal-load-functions/+assets/app-a/src/routes/+layout.svelte": {
+			"hash": "13ebe98f7f3a"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/01-universal-load-functions/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "79ab22152ad5"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/01-universal-load-functions/+assets/app-a/src/routes/blue/+page.server.js": {
+			"hash": "5c7570215d06"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/01-universal-load-functions/+assets/app-a/src/routes/blue/+page.svelte": {
+			"hash": "6d6c127afa34"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/01-universal-load-functions/+assets/app-a/src/routes/blue/blue.svelte": {
+			"hash": "fddea7c518cb"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/01-universal-load-functions/+assets/app-a/src/routes/green/+page.server.js": {
+			"hash": "fed9954373b6"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/01-universal-load-functions/+assets/app-a/src/routes/green/+page.svelte": {
+			"hash": "9438a59e8b50"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/01-universal-load-functions/+assets/app-a/src/routes/green/green.svelte": {
+			"hash": "70252c74af93"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/01-universal-load-functions/+assets/app-a/src/routes/red/+page.server.js": {
+			"hash": "1fa7e68767d9"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/01-universal-load-functions/+assets/app-a/src/routes/red/+page.svelte": {
+			"hash": "77fd65f33862"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/01-universal-load-functions/+assets/app-a/src/routes/red/red.svelte": {
+			"hash": "908388315cd1"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/01-universal-load-functions/+assets/app-b/src/routes/+layout.svelte": {
+			"hash": "5e6b4749f69e"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/01-universal-load-functions/+assets/app-b/src/routes/blue/+page.js": {
+			"hash": "5c7570215d06"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/01-universal-load-functions/+assets/app-b/src/routes/blue/+page.server.js": {
+			"hash": "b3657d6333ab"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/01-universal-load-functions/+assets/app-b/src/routes/green/+page.js": {
+			"hash": "fed9954373b6"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/01-universal-load-functions/+assets/app-b/src/routes/green/+page.server.js": {
+			"hash": "b3657d6333ab"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/01-universal-load-functions/+assets/app-b/src/routes/red/+page.js": {
+			"hash": "1fa7e68767d9"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/01-universal-load-functions/+assets/app-b/src/routes/red/+page.server.js": {
+			"hash": "b3657d6333ab"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/01-universal-load-functions/index.md": {
+			"hash": "a0b6621ad5ac"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/02-using-both-load-functions/+assets/app-a/src/routes/+page.js": {
+			"hash": "2a2064ac6f94"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/02-using-both-load-functions/+assets/app-a/src/routes/+page.server.js": {
+			"hash": "6d3dc9276780"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/02-using-both-load-functions/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "00ebafa4c9a2"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/02-using-both-load-functions/+assets/app-a/src/routes/BoringComponent.svelte": {
+			"hash": "5d4f4b6536c3"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/02-using-both-load-functions/+assets/app-a/src/routes/CoolComponent.svelte": {
+			"hash": "b7bf09ee3990"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/02-using-both-load-functions/+assets/app-b/src/routes/+page.js": {
+			"hash": "149b51934b7a"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/02-using-both-load-functions/index.md": {
+			"hash": "e77aaf01f508"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/03-await-parent/+assets/app-a/src/routes/+layout.server.js": {
+			"hash": "c73f432a3f1d"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/03-await-parent/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "d84860d6c24c"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/03-await-parent/+assets/app-a/src/routes/sum/+layout.js": {
+			"hash": "c73f432a3f1d"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/03-await-parent/+assets/app-a/src/routes/sum/+page.js": {
+			"hash": "c73f432a3f1d"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/03-await-parent/+assets/app-a/src/routes/sum/+page.svelte": {
+			"hash": "6d489441da38"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/03-await-parent/+assets/app-b/src/routes/+layout.server.js": {
+			"hash": "c7c92d15c6f2"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/03-await-parent/+assets/app-b/src/routes/sum/+layout.js": {
+			"hash": "447be83ffb5f"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/03-await-parent/+assets/app-b/src/routes/sum/+page.js": {
+			"hash": "fca248a3efe9"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/03-await-parent/index.md": {
+			"hash": "156d469ea3b4"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/04-invalidation/+assets/app-a/src/routes/[...timezone]/+page.js": {
+			"hash": "e5c8e595bb2a"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/04-invalidation/+assets/app-a/src/routes/[...timezone]/+page.svelte": {
+			"hash": "a9618f9522ce"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/04-invalidation/+assets/app-a/src/routes/+layout.js": {
+			"hash": "68075b9da6c0"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/04-invalidation/+assets/app-a/src/routes/+layout.svelte": {
+			"hash": "f4b840262f3b"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/04-invalidation/+assets/app-a/src/routes/api/now/+server.js": {
+			"hash": "4041fc2380a1"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/04-invalidation/+assets/app-b/src/routes/[...timezone]/+page.svelte": {
+			"hash": "2dc482bd5301"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/04-invalidation/index.md": {
+			"hash": "be1f7c896846"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/05-custom-dependencies/+assets/app-b/src/routes/[...timezone]/+page.svelte": {
+			"hash": "e4d09fb4a696"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/05-custom-dependencies/+assets/app-b/src/routes/+layout.js": {
+			"hash": "bc5351ed1a62"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/05-custom-dependencies/index.md": {
+			"hash": "f4427656f6ef"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/06-refresh-all/+assets/app-b/src/routes/[...timezone]/+page.svelte": {
+			"hash": "15168d46a2d5"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/06-refresh-all/+assets/app-b/src/routes/+layout.js": {
+			"hash": "5353620c01b4"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/06-refresh-all/index.md": {
+			"hash": "c3230d7e32d9"
+		},
+		"tutorial/04-advanced-sveltekit/05-advanced-loading/index.md": {
+			"hash": "84e82fad331b"
+		},
+		"tutorial/04-advanced-sveltekit/06-environment-variables/01-env-private/+assets/app-a/.env": {
+			"hash": "256bc60c452f"
+		},
+		"tutorial/04-advanced-sveltekit/06-environment-variables/01-env-private/+assets/app-a/src/routes/+page.server.js": {
+			"hash": "106b6e710adc"
+		},
+		"tutorial/04-advanced-sveltekit/06-environment-variables/01-env-private/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "cdb8524d8e28"
+		},
+		"tutorial/04-advanced-sveltekit/06-environment-variables/01-env-private/+assets/app-a/src/routes/welcome/+page.server.js": {
+			"hash": "d3410b114672"
+		},
+		"tutorial/04-advanced-sveltekit/06-environment-variables/01-env-private/+assets/app-a/src/routes/welcome/+page.svelte": {
+			"hash": "38350a902552"
+		},
+		"tutorial/04-advanced-sveltekit/06-environment-variables/01-env-private/+assets/app-b/.env": {
+			"hash": "70018a580852"
+		},
+		"tutorial/04-advanced-sveltekit/06-environment-variables/01-env-private/+assets/app-b/src/env.js": {
+			"hash": "644334f903a2"
+		},
+		"tutorial/04-advanced-sveltekit/06-environment-variables/01-env-private/+assets/app-b/src/routes/+page.server.js": {
+			"hash": "fb64a4221e50"
+		},
+		"tutorial/04-advanced-sveltekit/06-environment-variables/01-env-private/index.md": {
+			"hash": "42b6e88a0c9a"
+		},
+		"tutorial/04-advanced-sveltekit/06-environment-variables/02-env-public/+assets/app-a/.env": {
+			"hash": "7173ec3806cc"
+		},
+		"tutorial/04-advanced-sveltekit/06-environment-variables/02-env-public/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "f4e6348dce0a"
+		},
+		"tutorial/04-advanced-sveltekit/06-environment-variables/02-env-public/+assets/app-b/.env": {
+			"hash": "63dafb6988ba"
+		},
+		"tutorial/04-advanced-sveltekit/06-environment-variables/02-env-public/+assets/app-b/src/env.js": {
+			"hash": "f059c8463caa"
+		},
+		"tutorial/04-advanced-sveltekit/06-environment-variables/02-env-public/+assets/app-b/src/routes/+page.svelte": {
+			"hash": "c1d145d71216"
+		},
+		"tutorial/04-advanced-sveltekit/06-environment-variables/02-env-public/index.md": {
+			"hash": "c2f4e71b5e9f"
+		},
+		"tutorial/04-advanced-sveltekit/06-environment-variables/index.md": {
+			"hash": "4878feb6dc3f"
+		},
+		"tutorial/04-advanced-sveltekit/07-conclusion/01-next-steps/+assets/app-a/src/routes/+page.svelte": {
+			"hash": "cf56c4eb56be"
+		},
+		"tutorial/04-advanced-sveltekit/07-conclusion/01-next-steps/index.md": {
+			"hash": "52237620b620"
+		},
+		"tutorial/04-advanced-sveltekit/07-conclusion/index.md": {
+			"hash": "ed81422f29d9"
+		},
+		"tutorial/04-advanced-sveltekit/index.md": {
+			"hash": "b963567eade8"
+		},
+		"tutorial/index.md": {
+			"hash": "28923b564257"
 		}
 	}
 }

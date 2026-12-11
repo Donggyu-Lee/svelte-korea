@@ -56,6 +56,7 @@ npm run translate -- svelte/02-runes/02-\$state.md --force   # 다시 번역
 npm run translate -- --missing --limit 10       # 미번역 문서 10개
 npm run translate -- --outdated                  # 원문이 바뀐 문서 (바뀐 부분만 갱신)
 npm run translate -- kit --dry-run               # 대상만 확인
+npm run translate -- tutorial --missing          # 튜토리얼 레슨 설명
 ```
 
 - 모델은 `claude-sonnet-5-5` 이고, 스타일 가이드와 용어집을 프롬프트에 넣어 번역합니다.

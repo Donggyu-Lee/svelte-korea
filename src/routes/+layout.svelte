@@ -11,7 +11,8 @@
 
 	const nav = [
 		{ href: resolve('/docs/[pkg]', { pkg: 'svelte' }), label: 'Svelte' },
-		{ href: resolve('/docs/[pkg]', { pkg: 'kit' }), label: 'SvelteKit' }
+		{ href: resolve('/docs/[pkg]', { pkg: 'kit' }), label: 'SvelteKit' },
+		{ href: resolve('/tutorial'), label: '튜토리얼' }
 	];
 </script>
 
@@ -27,12 +28,12 @@
 			<span class="hidden sm:inline">{SITE_NAME}</span>
 			<span class="sm:hidden">Svelte 한국어</span>
 		</a>
-		<nav class="flex gap-4 text-sm">
+		<nav class="flex gap-3 text-sm sm:gap-4">
 			{#each nav as item (item.href)}
 				<a
 					href={item.href}
 					class={[
-						'hover:text-orange-600',
+						'whitespace-nowrap hover:text-orange-600',
 						page.url.pathname.startsWith(item.href)
 							? 'font-semibold text-orange-600'
 							: 'text-zinc-600 dark:text-zinc-400'
@@ -46,7 +47,7 @@
 			<a
 				href={REPO_URL}
 				rel="external"
-				class="flex size-9 items-center justify-center rounded-md text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+				class="hidden size-9 items-center justify-center rounded-md text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 sm:flex dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
 				aria-label="GitHub 저장소"
 				title="GitHub 저장소"
 			>

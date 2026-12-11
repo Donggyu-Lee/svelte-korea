@@ -29,8 +29,22 @@ export const SOURCES: Source[] = [
 		repo: 'https://github.com/sveltejs/kit.git',
 		branch: 'main',
 		docsPath: 'documentation/docs'
+	},
+	{
+		name: 'tutorial',
+		repo: 'https://github.com/sveltejs/svelte.dev.git',
+		branch: 'main',
+		docsPath: 'apps/svelte.dev/content/tutorial'
 	}
 ];
+
+/**
+ * 번역 대상 문서인지 (manifest key 기준).
+ * 튜토리얼의 +assets/ 는 레슨 예제 코드라 번역하지 않는다.
+ */
+export function isDoc(key: string): boolean {
+	return key.endsWith('.md') && !key.includes('/+assets/');
+}
 
 export interface Manifest {
 	sources: Record<string, { repo: string; branch: string; commit: string; committedAt: string }>;
