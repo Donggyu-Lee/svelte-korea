@@ -29,7 +29,7 @@ export interface RenderOptions {
 	/** 자동 생성 API 문서 자리에 넣을 원문 링크 */
 	upstreamUrl: string;
 	/** 이 사이트에 있는 문서면 정보를, 없으면 undefined 를 돌려준다 */
-	findPage(path: string): { generated: boolean } | undefined;
+	findPage(path: string): { generated: boolean; path?: string } | undefined;
 }
 
 const LANGUAGE_MAP: Record<string, string> = {
@@ -148,7 +148,8 @@ function transformHref(href: string, options: RenderOptions) {
 	const page = options.findPage(url.pathname);
 	// 자동 생성 API 문서 안의 앵커는 이 사이트에 없으므로 원문으로
 	if (!page || (page.generated && url.hash)) return url.href;
-	return url.pathname === options.path ? url.hash || '#' : url.pathname + url.search + url.hash;
+	const pathname = page.path ?? url.pathname;
+	return pathname === options.path ? url.hash || '#' : pathname + url.search + url.hash;
 }
 
 function blockquote(

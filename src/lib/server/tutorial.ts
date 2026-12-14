@@ -282,11 +282,35 @@ export function getTutorialSource() {
 	return manifest.sources.tutorial;
 }
 
-/** `/tutorial/<topic>/<slug>` 경로에 해당하는 레슨 */
-export function findLessonPath(pathname: string): { generated: boolean } | undefined {
-	const m = /^\/tutorial\/([^/]+)\/([^/]+)\/?$/.exec(pathname);
-	if (!m || !isTopic(m[1])) return undefined;
-	return tutorial.lessons.has(`${m[1]}/${decodeURIComponent(m[2])}`)
-		? { generated: false }
-		: undefined;
+/**
+ * 이 사이트의 튜토리얼 경로인지. `path` 는 이 사이트에서 쓸 주소.
+ * - `/tutorial`, `/tutorial/<topic>`: 첫 레슨으로 리다이렉트되는 목차 주소
+ * - `/tutorial/<topic>/<slug>`: 레슨
+ * - `/tutorial/<slug>`: svelte.dev 의 옛 주소 → 같은 slug 의 레슨
+ */
+/** 원문 문서가 아직 옛 slug 로 링크하는 레슨 (Kit 3 에서 환경 변수 레슨이 둘로 합쳐짐) */
+const RENAMED_LESSONS: Record<string, string> = {
+	'kit/env-static-private': 'kit/env-private',
+	'kit/env-dynamic-private': 'kit/env-private',
+	'kit/env-static-public': 'kit/env-public',
+	'kit/env-dynamic-public': 'kit/env-public'
+};
+
+export function findLessonPath(pathname: string): { generated: boolean; path: string } | undefined {
+	const parts = pathname
+		.replace(/^\/tutorial\/?/, '')
+		.split('/')
+		.filter(Boolean);
+	if (!/^\/tutorial(\/|$)/.test(pathname) || parts.length > 2) return undefined;
+	const [first, second] = parts.map(decodeURIComponent);
+
+	if (!first) return { generated: false, path: '/tutorial' };
+	if (!second) {
+		if (isTopic(first)) return { generated: false, path: `/tutorial/${first}` };
+		const lesson = [...tutorial.lessons.values()].find((l) => l.slug === first);
+		return lesson && { generated: false, path: `/tutorial/${lesson.topic}/${lesson.slug}` };
+	}
+	const key = RENAMED_LESSONS[`${first}/${second}`] ?? `${first}/${second}`;
+	if (!isTopic(first) || !tutorial.lessons.has(key)) return undefined;
+	return { generated: false, path: `/tutorial/${key}` };
 }
