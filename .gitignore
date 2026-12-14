@@ -31,3 +31,6 @@ test-results
 # Vivari 정적 파일 (npm run dev/build 때 node_modules 에서 복사)
 /static/assets
 /static/sw.js
+
+# 빌드 중 튜토리얼 자산 폴더에 생기는 SvelteKit 생성 파일
+upstream/**/.svelte-kit/

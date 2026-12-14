@@ -12,7 +12,7 @@
  * - 제목 id: 상위 제목 slug를 이어 붙인다 (`## A` 아래 `### B` → `A-B`)
  *   번역문은 `## 한글 제목 {#Original-heading}` 으로 원문 slug를 고정한다.
  */
-import { Marked, type Tokens } from 'marked';
+import { Marked, type TokenizerAndRendererExtension, type Tokens } from 'marked';
 import { createHighlighter, type DecorationItem } from 'shiki';
 import { GENERATED_CONTENT } from './generated.ts';
 import { decodeHtmlEntities, slugify } from './slug.ts';
@@ -183,6 +183,30 @@ function blockquote(
 	return `<blockquote>${content}</blockquote>`;
 }
 
+/**
+ * `*푸시-풀 반응성(push-pull reactivity)*이라는` 처럼 강조가 문장부호로 끝나고 바로 한글 조사가 붙으면
+ * CommonMark 규칙상 강조로 인식되지 않아 별표가 그대로 보인다. 한글이 바로 뒤따르는 경우만 따로 처리한다.
+ */
+const hangulEmphasis: TokenizerAndRendererExtension = {
+	name: 'hangulEmphasis',
+	level: 'inline',
+	start: (src) => src.indexOf('*'),
+	tokenizer(src) {
+		const match = /^(\*\*|\*)(?=[^\s*])([^*\n]+?)(?<=[^\s*])\1(?=[\uAC00-\uD7A3])/.exec(src);
+		if (!match) return undefined;
+		return {
+			type: 'hangulEmphasis',
+			raw: match[0],
+			strong: match[1] === '**',
+			tokens: this.lexer.inlineTokens(match[2])
+		};
+	},
+	renderer(token) {
+		const tag = token.strong ? 'strong' : 'em';
+		return `<${tag}>${this.parser.parseInline(token.tokens ?? [])}</${tag}>`;
+	}
+};
+
 export function renderMarkdown(body: string, options: RenderOptions) {
 	const toc: TocItem[] = [];
 	const headingStack: string[] = [];
@@ -196,6 +220,7 @@ export function renderMarkdown(body: string, options: RenderOptions) {
 
 	const marked = new Marked({
 		gfm: true,
+		extensions: [hangulEmphasis],
 		walkTokens(token) {
 			if (token.type === 'link') {
 				const link = token as Tokens.Link;
