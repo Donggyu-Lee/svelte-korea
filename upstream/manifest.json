@@ -3,20 +3,20 @@
 		"kit": {
 			"repo": "https://github.com/sveltejs/kit.git",
 			"branch": "main",
-			"commit": "d49f2fcf28fa8c22e0f2b8f737435f3bcd149963",
-			"committedAt": "2026-12-10T00:40:16+08:00"
+			"commit": "7fc7ee18c372d10488760a63f760c02a056da574",
+			"committedAt": "2026-12-12T04:09:21+08:00"
 		},
 		"svelte": {
 			"repo": "https://github.com/sveltejs/svelte.git",
 			"branch": "main",
-			"commit": "101eb9d8f24012e9c8c9c6362ee25522177f5ce5",
-			"committedAt": "2026-12-09T15:16:33+01:00"
+			"commit": "1850784b291ccca1dd7b45c17c3fb433477e5ed8",
+			"committedAt": "2026-12-12T21:28:34-05:00"
 		},
 		"tutorial": {
 			"repo": "https://github.com/sveltejs/svelte.dev.git",
 			"branch": "main",
-			"commit": "083fada13e81c1bd38dd742a0fd57ffe4d95ee52",
-			"committedAt": "2026-12-10T23:34:22+01:00"
+			"commit": "072dee848c519643a065cd9dc4ce2baf9fd72347",
+			"committedAt": "2026-12-12T23:33:29+08:00"
 		}
 	},
 	"files": {
@@ -45,7 +45,7 @@
 			"hash": "233a786fe028"
 		},
 		"kit/20-core-concepts/20-load.md": {
-			"hash": "fc1e78b18ad2"
+			"hash": "5bf42d0243c0"
 		},
 		"kit/20-core-concepts/30-form-actions.md": {
 			"hash": "eb4c616a3a3c"
@@ -426,7 +426,7 @@
 			"hash": "2553c0c3f9e9"
 		},
 		"svelte/06-runtime/01-stores.md": {
-			"hash": "cb50a5c96515"
+			"hash": "e980e230a7ac"
 		},
 		"svelte/06-runtime/02-context.md": {
 			"hash": "40f5e775d67a"
@@ -480,10 +480,10 @@
 			"hash": "ae1298b73b2f"
 		},
 		"svelte/98-reference/.generated/client-errors.md": {
-			"hash": "81ce95e60d7d"
+			"hash": "a641a1c2e896"
 		},
 		"svelte/98-reference/.generated/client-warnings.md": {
-			"hash": "ee88a9e668e4"
+			"hash": "339a37130e60"
 		},
 		"svelte/98-reference/.generated/compile-errors.md": {
 			"hash": "d3edbbbfa7bb"

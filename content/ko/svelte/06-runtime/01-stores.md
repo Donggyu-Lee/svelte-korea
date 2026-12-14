@@ -1,6 +1,6 @@
 ---
 title: Stores
-sourceHash: cb50a5c96515
+sourceHash: e980e230a7ac
 status: draft
 ---
 
@@ -122,7 +122,7 @@ count.set(1); // logs '1'
 count.update((n) => n + 1); // logs '2'
 ```
 
-두 번째 인수로 함수를 전달하면, 구독자 수가 0에서 1이 될 때 그 함수가 호출됩니다(1에서 2가 될 때 등은 호출되지 않습니다). 이 함수에는 store의 값을 바꾸는 `set` 함수와, store의 `update` 메서드처럼 이전 값으로 새 값을 계산하는 콜백을 받는 `update` 함수가 전달됩니다. 이 함수는 구독자 수가 1에서 0이 될 때 호출되는 `stop` 함수를 반드시 반환해야 합니다.
+선택적인 두 번째 인수는 `start` 함수입니다. 이 함수는 첫 번째 구독자가 구독할 때 실행되므로, store가 사용 중일 때만 타이머를 시작하거나 공유 리스너를 연결하는 데 쓸 수 있습니다. `start` 함수는 store의 `set`과 `update` 함수를 받습니다. 정리(cleanup) 함수를 반환하면 마지막 구독자가 구독을 해제할 때 그 함수가 실행됩니다. 이후 새 구독자가 생기면 이 주기가 다시 시작됩니다.
 
 ```js
 /// file: store.js
@@ -133,7 +133,7 @@ const count = writable(0, () => {
 	return () => console.log('no more subscribers');
 });
 
-count.set(1); // does nothing
+count.set(1); // updates the value without notifying any subscribers
 
 const unsubscribe = count.subscribe((value) => {
 	console.log(value);

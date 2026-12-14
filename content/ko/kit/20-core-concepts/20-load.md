@@ -1,7 +1,7 @@
 ---
 title: 데이터 로딩
 tags: load
-sourceHash: fc1e78b18ad2
+sourceHash: 5bf42d0243c0
 status: draft
 ---
 
@@ -462,7 +462,7 @@ export function load({ locals }) {
 
 ## 리다이렉트 {#Redirects}
 
-사용자를 리다이렉트하려면 `@sveltejs/kit`의 `redirect` 헬퍼로 이동할 위치를 `3xx` 상태 코드와 함께 지정하세요. `error(...)`처럼 `redirect(...)`도 예외를 던지므로 헬퍼 함수 안에서 실행을 쉽게 중단할 수 있습니다.
+사용자를 리다이렉트하려면 `@sveltejs/kit`의 `redirect` 헬퍼로 이동할 위치를 `3xx` 상태 코드와 함께 지정하세요. (클라이언트 사이드 내비게이션 중에는 상태 코드가 아무 효과도 없습니다.) `error(...)`처럼 `redirect(...)`도 예외를 던지므로 헬퍼 함수 안에서 실행을 쉽게 중단할 수 있습니다.
 
 ```js
 /// file: src/routes/user/+layout.server.js
@@ -489,7 +489,7 @@ export function load({ locals }) {
 
 > [!NOTE] `try {...}` 블록 안에서는 `redirect()`를 사용하지 마세요. 리다이렉트가 곧바로 catch 구문을 실행시킵니다.
 
-브라우저에서는 `load` 함수 밖에서도 [`$app.navigation`]($app-navigation)의 [`goto`]($app-navigation#goto)로 프로그래밍 방식으로 이동할 수 있습니다.
+브라우저에서는 `load` 함수 밖에서도 [`$app/navigation`]($app-navigation)의 [`goto`]($app-navigation#goto)로 프로그래밍 방식으로 이동할 수 있습니다.
 
 > [!NOTE] [SvelteKit 1.x](migrating-to-sveltekit-2#redirect-and-error-are-no-longer-thrown-by-you)에서는 `redirect`를 직접 `throw`해야 했습니다.
 
