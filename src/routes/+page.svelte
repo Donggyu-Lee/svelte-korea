@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { REPO_URL, SITE_NAME } from '#lib/site.ts';
-	import SupportLink from '#lib/components/SupportLink.svelte';
 </script>
 
 <svelte:head>
@@ -36,7 +35,4 @@
 		있으며 MIT 라이선스를 따릅니다. 번역 참여는
 		<a class="underline" href={REPO_URL} rel="external">GitHub</a>에서 할 수 있습니다.
 	</p>
-	<div class="mt-4">
-		<SupportLink />
-	</div>
 </main>

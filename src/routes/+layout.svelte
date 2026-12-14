@@ -6,6 +6,7 @@
 	import { page } from '$app/state';
 	import { beforeNavigate } from '$app/navigation';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
+	import SupportButton from '#lib/components/SupportButton.svelte';
 	import type { LayoutProps } from './$types';
 
 	// SvelteKit 튜토리얼 페이지만 cross-origin isolated 로 열린다 (브라우저 안 Node 실행에 필요).
@@ -58,6 +59,7 @@
 			{/each}
 		</nav>
 		<div class="ml-auto flex items-center gap-1">
+			<SupportButton />
 			<a
 				href={REPO_URL}
 				rel="external"

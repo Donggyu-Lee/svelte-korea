@@ -6,7 +6,6 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
 	import type { Snippet } from 'svelte';
-	import SupportLink from './SupportLink.svelte';
 
 	interface Props {
 		/** 메뉴 제목 (예: Svelte, 튜토리얼) */
@@ -86,9 +85,6 @@
 		</div>
 		<div class="flex-1 overflow-y-auto px-4 py-6">
 			{@render nav()}
-			<div class="mt-8 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-				<SupportLink label="☕ 사이트 후원하기" />
-			</div>
 		</div>
 	</div>
 </dialog>
@@ -99,9 +95,6 @@
 		class="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-64 shrink-0 overflow-y-auto border-r border-zinc-200 px-4 py-6 lg:block dark:border-zinc-800"
 	>
 		{@render nav()}
-		<div class="mt-8 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-			<SupportLink label="☕ 사이트 후원하기" />
-		</div>
 	</aside>
 
 	<div class="min-w-0 flex-1">
