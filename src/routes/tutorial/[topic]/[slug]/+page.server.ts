@@ -1,4 +1,5 @@
 import { error } from '@sveltejs/kit';
+import { excerpt } from '#lib/server/excerpt.ts';
 import { findSitePath } from '#lib/server/links.ts';
 import { highlightFile, renderMarkdown } from '#lib/server/markdown.ts';
 import {
@@ -57,6 +58,7 @@ export const load: PageServerLoad = ({ params }) => {
 	return {
 		topic: lesson.topic,
 		title: lesson.title,
+		description: excerpt(html),
 		part: lesson.part,
 		chapter: lesson.chapter,
 		html,

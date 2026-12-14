@@ -1,0 +1,76 @@
+# 매주 원문(svelte, kit, svelte.dev 튜토리얼)을 가져와 번역 초안까지 만든 뒤 PR 을 연다.
+# - 필요한 저장소 설정
+#   · Settings > Secrets and variables > Actions 에 ANTHROPIC_API_KEY (없으면 원문 동기화만 한다)
+#   · Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests" 켜기
+# - PR 을 검토하고 머지하면 Vercel 이 배포한다.
+name: 원문 동기화
+
+on:
+  schedule:
+    - cron: '0 0 * * 1' # 매주 월요일 09:00 (KST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # 원문이 바뀐 문서는 예전 원문(git 이력)과 비교해 바뀐 부분만 고친다
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+
+      - name: 원문 가져오기
+        run: npm run sync
+
+      - name: 번역 초안 만들기
+        if: env.ANTHROPIC_API_KEY != ''
+        run: |
+          npm run translate -- --outdated
+          npm run translate -- --missing
+
+      - name: 구조 검증과 현황
+        id: report
+        run: |
+          {
+            echo '## 번역 현황'
+            echo '```'
+            npm run -s i18n:status
+            echo '```'
+            echo
+            echo '## 구조 검증'
+            echo '```'
+            if npm run -s i18n:check; then echo '통과'; else echo '실패 — 위 내용을 확인하세요'; fi
+            echo '```'
+            if [ -z "$ANTHROPIC_API_KEY" ]; then
+              echo
+              echo '> ANTHROPIC_API_KEY 시크릿이 없어 번역 초안은 만들지 않았습니다.'
+            fi
+          } > "$RUNNER_TEMP/pr-body.md" 2>&1
+
+      - name: PR 열기
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: sync/upstream
+          delete-branch: true
+          commit-message: '원문 동기화 및 번역 초안'
+          title: '원문 동기화 및 번역 초안'
+          body-path: ${{ runner.temp }}/pr-body.md
+          labels: sync

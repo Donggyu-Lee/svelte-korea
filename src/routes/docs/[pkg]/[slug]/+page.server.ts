@@ -1,6 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { getAllPages, getOrderedPages, getPage, getSourceInfo, isPkg } from '#lib/server/docs.ts';
 import { findSitePath } from '#lib/server/links.ts';
+import { excerpt } from '#lib/server/excerpt.ts';
 import { renderMarkdown } from '#lib/server/markdown.ts';
 import { REPO_URL } from '#lib/site.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
@@ -31,6 +32,7 @@ export const load: PageServerLoad = ({ params }) => {
 
 	return {
 		title: page.title,
+		description: excerpt(html),
 		html,
 		toc,
 		translated: page.translated,

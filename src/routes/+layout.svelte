@@ -1,7 +1,7 @@
 <script lang="ts">
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
-	import { REPO_URL, SITE_NAME } from '#lib/site.ts';
+	import { REPO_URL, SITE_NAME, SITE_URL } from '#lib/site.ts';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { beforeNavigate } from '$app/navigation';
@@ -33,6 +33,16 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<!-- 대표 주소와 공유 미리보기 (제목·설명은 각 페이지의 Meta 컴포넌트가 넣는다) -->
+	<link rel="canonical" href={SITE_URL + page.url.pathname} />
+	<meta property="og:url" content={SITE_URL + page.url.pathname} />
+	<meta property="og:site_name" content={SITE_NAME} />
+	<meta property="og:locale" content="ko_KR" />
+	<meta property="og:type" content="website" />
+	<meta property="og:image" content="{SITE_URL}/og.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
 
 <header

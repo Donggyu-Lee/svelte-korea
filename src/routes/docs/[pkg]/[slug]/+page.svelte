@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Meta from '#lib/components/Meta.svelte';
 	import { resolve } from '$app/paths';
 	import { SITE_NAME } from '#lib/site.ts';
 	import { copyButtons } from '#lib/copy-buttons.ts';
@@ -7,9 +8,7 @@
 	let { data }: PageProps = $props();
 </script>
 
-<svelte:head>
-	<title>{data.title} • {SITE_NAME}</title>
-</svelte:head>
+<Meta title="{data.title} • {SITE_NAME}" description={data.description} />
 
 <div class="flex">
 	<main class="min-w-0 flex-1 px-4 py-8 sm:px-6 lg:px-12 lg:py-10">

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Meta from '#lib/components/Meta.svelte';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import Repl from '#lib/repl/Repl.svelte';
@@ -39,9 +40,7 @@
 	}
 </script>
 
-<svelte:head>
-	<title>{data.title} • 튜토리얼 • {SITE_NAME}</title>
-</svelte:head>
+<Meta title="{data.title} • 튜토리얼 • {SITE_NAME}" description={data.description} />
 
 <div class={(data.repl || data.kit) && 'xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]'}>
 	<main

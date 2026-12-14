@@ -1,11 +1,10 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Meta from '#lib/components/Meta.svelte';
 	import { REPO_URL, SITE_NAME } from '#lib/site.ts';
 </script>
 
-<svelte:head>
-	<title>{SITE_NAME}</title>
-</svelte:head>
+<Meta title={SITE_NAME} />
 
 <main class="mx-auto max-w-3xl px-4 py-16">
 	<h1 class="text-4xl font-bold text-zinc-900 dark:text-zinc-100">{SITE_NAME}</h1>

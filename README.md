@@ -2,6 +2,13 @@
 
 Svelte / SvelteKit 공식 문서 한국어 번역 프로젝트 (비공식).
 
+**사이트: <https://www.sveltekorea.dev>**
+
+- 문서: Svelte · SvelteKit 공식 문서 번역
+- 튜토리얼: svelte.dev 인터랙티브 튜토리얼 번역. 브라우저에서 바로 코드를 고치고 실행할 수 있습니다
+  - Svelte 파트: Web Worker 안에서 Svelte 컴파일러 + Rollup 으로 컴파일
+  - SvelteKit 파트: [Vivari](https://github.com/maitrungduc1410/vivari)(MIT) 로 브라우저 안에서 Node·npm·Vite dev 서버 실행
+
 원문: [sveltejs/svelte](https://github.com/sveltejs/svelte/tree/main/documentation/docs),
 [sveltejs/kit](https://github.com/sveltejs/kit/tree/main/documentation/docs) (MIT License)
 
@@ -16,6 +23,10 @@ scripts/             동기화·현황 스크립트
 ```
 
 ## 원문 동기화
+
+매주 월요일 GitHub Actions(`.github/workflows/sync.yml`)가 원문을 가져와 번역 초안까지 만든 뒤 PR 을 엽니다.
+저장소 시크릿에 `ANTHROPIC_API_KEY` 가 있어야 번역 초안을 만들고, 없으면 원문 동기화만 합니다.
+Actions 탭에서 직접 실행할 수도 있습니다. 로컬에서는:
 
 ```sh
 npm run sync          # svelte, kit 모두
@@ -78,4 +89,14 @@ npm install
 npm run dev
 ```
 
-# svelte-korea
+- `npm run dev` / `npm run build` 전에 Vivari 워커 파일을 `static/assets/`, `static/sw.js` 로 복사합니다 (`scripts/vivari-assets.ts`, git 에는 올리지 않음).
+- SvelteKit 튜토리얼 페이지는 cross-origin isolated 여야 해서 COOP/COEP 헤더가 필요합니다.
+  개발 서버는 `vite.config.ts`, 배포는 `vercel.json` 에서 설정합니다.
+- 공유 미리보기 이미지는 `node scripts/og-image.ts` 로 다시 만듭니다.
+
+### 환경 변수
+
+| 이름                | 용도                                                            |
+| ------------------- | --------------------------------------------------------------- |
+| `ANTHROPIC_API_KEY` | AI 초벌 번역 (로컬 `.env.local`, GitHub Actions 시크릿)         |
+| `KAKAO_PAY_LINK`    | 상단 메뉴 후원 버튼의 카카오페이 송금 링크 (없으면 버튼을 숨김) |

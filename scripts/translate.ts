@@ -156,7 +156,9 @@ ${translation}
 // ---------------------------------------------------------------------------
 // 번역
 
-process.loadEnvFile?.(path.join(ROOT, '.env.local'));
+// 로컬은 .env.local, CI 는 환경 변수(시크릿)로 키를 받는다
+const envFile = path.join(ROOT, '.env.local');
+if (fs.existsSync(envFile)) process.loadEnvFile(envFile);
 const client = new Anthropic();
 
 const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
