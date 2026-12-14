@@ -1,5 +1,5 @@
 ---
-sourceHash: ee88a9e668e4
+sourceHash: 339a37130e60
 status: draft
 ---
 
@@ -153,10 +153,27 @@ Reading a derived belonging to a now-destroyed effect may result in stale values
 %handler% should be a function. Did you mean to %suggestion%?
 ```
 
+### flush_sync_ignored {#flush_sync_ignored}
+
+```
+In Svelte 6, `flushSync` will be a no-op while updates are being processed. Its callback will still run, but pending updates will not be flushed by this call. Using the `experimental.async` flag opts into this behaviour today
+```
+
+async 모드가 활성화되어 있으면 `flushSync`는 다음 상황에서 업데이트를 강제로 반영할 수 없습니다.
+- 파생 값, 포크(fork), 정리(teardown) 함수를 평가하는 중
+- 컴포넌트나 브랜치를 생성하는 중
+- 렌더 이펙트를 실행하는 중(템플릿 업데이트, `$effect.pre`, action의 레거시 `update` 메서드 포함)
+
+이런 상황에서 플러시하면 아직 끝나지 않은 런타임 작업을 방해할 수 있으므로 무시됩니다(다만 `flushSync`에 콜백을 전달했다면 그 콜백은 그대로 호출됩니다).
+
+일반 `$effect` 콜백과 독립적인 `$effect.root` 스코프는 이 제한에서 제외됩니다.
+
+이를 해결하려면 `flushSync` 호출을 이벤트 핸들러나 그 밖의 명령형 코드로 옮기세요.
+
 ### hydratable_missing_but_expected {#hydratable_missing_but_expected}
 
 ```
-Expected to find a hydratable with key `%key%` during hydration, but did not.
+Expected to find a hydratable with key `%key%` during hydration, but did not
 ```
 
 서버에서 렌더링하지 않은 hydratable을 클라이언트에서 렌더링하면 이 경고가 발생할 수 있습니다. 이 경우 하이드레이션 중에 함수를 블로킹 방식으로 실행하는 대체 동작이 강제됩니다. 비동기 작업이 끝날 때까지 하이드레이션이 멈추므로 성능에 좋지 않습니다.
