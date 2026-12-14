@@ -27,3 +27,7 @@ test-results
 
 # 원문 저장소 캐시 (npm run sync)
 .cache
+
+# Vivari 정적 파일 (npm run dev/build 때 node_modules 에서 복사)
+/static/assets
+/static/sw.js

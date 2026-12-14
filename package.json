@@ -8,7 +8,9 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"scripts": {
+		"predev": "node scripts/vivari-assets.ts",
 		"dev": "vite dev",
+		"prebuild": "node scripts/vivari-assets.ts",
 		"build": "vite build",
 		"preview": "vite preview",
 		"sync": "node scripts/sync.ts",
@@ -62,6 +64,7 @@
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/node": "^26",
 		"@vitest/browser-playwright": "^5.1.0",
+		"@vivari/core": "^1.13.3",
 		"codemirror": "^6.0.2",
 		"eslint": "^10.15.0",
 		"eslint-config-prettier": "^10.1.8",

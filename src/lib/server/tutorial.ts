@@ -55,6 +55,10 @@ export interface Lesson {
 	solution: LessonFile[];
 	/** 레슨의 package.json (외부 패키지 버전을 정할 때 쓴다) */
 	packageJson?: string;
+	/** 미리보기에서 처음 여는 경로 (SvelteKit 레슨) */
+	path: string;
+	/** 프로젝트 전체 파일 (SvelteKit 레슨을 브라우저 안 Node 로 실행할 때 쓴다) */
+	project: { start: LessonFile[]; solved: LessonFile[] };
 }
 
 export interface TutorialPart {
@@ -242,7 +246,9 @@ function build() {
 					start: shown,
 					packageJson:
 						typeof start['package.json'] === 'string' ? start['package.json'] : undefined,
-					solution
+					solution,
+					path: meta.path ?? '/',
+					project: { start: toFiles(start, ''), solved: toFiles(solved, '') }
 				};
 				lessons.set(key, lesson);
 				chapter.lessons.push(lesson);

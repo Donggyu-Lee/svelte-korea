@@ -19,9 +19,33 @@ import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
 import adapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
+import type { Connect, Plugin } from 'vite';
+
+/**
+ * SvelteKit 튜토리얼 편집기(Vivari)는 SharedArrayBuffer 가 필요해서 페이지가
+ * cross-origin isolated 여야 한다. 그 레슨 페이지와 Vivari 정적 파일에만 헤더를 붙인다.
+ * (배포 환경에서도 같은 헤더가 필요하다)
+ */
+function isolationHeaders(): Plugin {
+	const middleware: Connect.NextHandleFunction = (req, res, next) => {
+		const url = req.url ?? '';
+		if (/^\/(tutorial\/kit(\/|$)|assets\/|vendor\/|sw\.js)/.test(url)) {
+			res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
+			res.setHeader('Cross-Origin-Embedder-Policy', 'require-corp');
+		}
+		if (url.startsWith('/sw.js')) res.setHeader('Service-Worker-Allowed', '/');
+		next();
+	};
+	return {
+		name: 'isolation-headers',
+		configureServer: (server) => void server.middlewares.use(middleware),
+		configurePreviewServer: (server) => void server.middlewares.use(middleware)
+	};
+}
 
 export default defineConfig({
 	plugins: [
+		isolationHeaders(),
 		mdsvex({
 			heading_ids: true,
 			unwrap_images: true,

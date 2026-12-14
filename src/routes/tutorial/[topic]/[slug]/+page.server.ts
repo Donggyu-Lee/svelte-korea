@@ -27,6 +27,15 @@ function textOnly(list: LessonFile[]) {
 	return list.flatMap((f) => (f.contents === null ? [] : [{ name: f.name, contents: f.contents }]));
 }
 
+/** 프로젝트 파일 (바이너리는 data URL 로) */
+function projectFiles(list: LessonFile[]) {
+	return list.map((f) =>
+		f.contents === null
+			? { name: f.name, contents: f.dataUrl ?? '', binary: true }
+			: { name: f.name, contents: f.contents }
+	);
+}
+
 export const load: PageServerLoad = ({ params }) => {
 	if (!isTopic(params.topic)) error(404, '튜토리얼을 찾을 수 없습니다');
 	const lesson = getLesson(params.topic, params.slug);
@@ -55,7 +64,7 @@ export const load: PageServerLoad = ({ params }) => {
 		outdated: lesson.outdated,
 		focus: lesson.focus,
 		start: files(lesson.start),
-		// Svelte 파트는 브라우저에서 바로 컴파일해 실행한다 (SvelteKit 파트는 아직 코드 보기만)
+		// Svelte 파트는 브라우저에서 바로 컴파일해 실행한다
 		repl:
 			lesson.topic === 'svelte' && lesson.start.some((f) => f.name === 'src/lib/App.svelte')
 				? {
@@ -71,6 +80,19 @@ export const load: PageServerLoad = ({ params }) => {
 							)
 						],
 						baseCss: getSharedCss()
+					}
+				: null,
+		// SvelteKit 파트는 브라우저 안 Node(Vivari)에서 dev 서버를 띄워 실행한다
+		kit:
+			lesson.topic === 'kit'
+				? {
+						start: textOnly(lesson.start),
+						solution: textOnly(lesson.solution),
+						project: {
+							start: projectFiles(lesson.project.start),
+							solved: projectFiles(lesson.project.solved)
+						},
+						path: lesson.path
 					}
 				: null,
 		solution: files(lesson.solution),

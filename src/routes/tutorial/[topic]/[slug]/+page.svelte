@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import Repl from '#lib/repl/Repl.svelte';
+	import KitRepl from '#lib/repl/KitRepl.svelte';
 	import { copyButtons } from '#lib/copy-buttons.ts';
 	import { SITE_NAME } from '#lib/site.ts';
 	import type { PageProps } from './$types';
@@ -42,8 +43,10 @@
 	<title>{data.title} • 튜토리얼 • {SITE_NAME}</title>
 </svelte:head>
 
-<div class={data.repl && 'xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]'}>
-	<main class={['min-w-0 px-4 py-8 sm:px-6 lg:py-10', data.repl ? 'lg:px-10' : 'lg:px-12']}>
+<div class={(data.repl || data.kit) && 'xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]'}>
+	<main
+		class={['min-w-0 px-4 py-8 sm:px-6 lg:py-10', data.repl || data.kit ? 'lg:px-10' : 'lg:px-12']}
+	>
 		<article class="mx-auto max-w-3xl">
 			<p class="text-sm text-zinc-500">
 				{[data.part.label, data.part.title].filter(Boolean).join(' · ')} / {data.chapter.title}
@@ -80,7 +83,7 @@
 			</div>
 
 			<!-- 레슨 코드 -->
-			{#if !data.repl}
+			{#if !data.repl && !data.kit}
 				<section class="mt-10" aria-labelledby="lesson-code">
 					<div class="flex flex-wrap items-center gap-3">
 						<h2 id="lesson-code" class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
@@ -203,20 +206,30 @@
 		</article>
 	</main>
 
-	{#if data.repl}
+	{#if data.repl || data.kit}
 		<!-- 편집기 + 미리보기: 넓은 화면에서는 오른쪽에 고정, 좁은 화면에서는 본문 아래 -->
 		<aside
 			class="h-[85vh] px-4 pb-8 sm:px-6 xl:sticky xl:top-14 xl:h-[calc(100vh-3.5rem)] xl:py-6 xl:pr-6 xl:pl-0"
 			aria-label="코드 편집기"
 		>
 			{#key page.url.pathname}
-				<Repl
-					start={data.repl.start}
-					solution={data.repl.solution}
-					hidden={data.repl.hidden}
-					focus={data.focus}
-					baseCss={data.repl.baseCss}
-				/>
+				{#if data.repl}
+					<Repl
+						start={data.repl.start}
+						solution={data.repl.solution}
+						hidden={data.repl.hidden}
+						focus={data.focus}
+						baseCss={data.repl.baseCss}
+					/>
+				{:else if data.kit}
+					<KitRepl
+						start={data.kit.start}
+						solution={data.kit.solution}
+						project={data.kit.project}
+						path={data.kit.path}
+						focus={data.focus}
+					/>
+				{/if}
 			{/key}
 		</aside>
 	{/if}

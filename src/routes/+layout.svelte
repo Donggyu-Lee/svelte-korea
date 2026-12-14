@@ -4,8 +4,22 @@
 	import { REPO_URL, SITE_NAME } from '#lib/site.ts';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import { beforeNavigate } from '$app/navigation';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import type { LayoutProps } from './$types';
+
+	// SvelteKit 튜토리얼 페이지만 cross-origin isolated 로 열린다 (브라우저 안 Node 실행에 필요).
+	// 격리는 문서를 새로 불러올 때 정해지므로, 그 경계를 넘을 때는 페이지를 새로 불러온다.
+	const KIT_TUTORIAL = resolve('/tutorial/[topic]', { topic: 'kit' });
+	beforeNavigate(({ to, type, cancel }) => {
+		if (type === 'leave' || !to?.url || to.url.origin !== location.origin) return;
+		const path = to.url.pathname;
+		const needsIsolation = path === KIT_TUTORIAL || path.startsWith(`${KIT_TUTORIAL}/`);
+		if (needsIsolation !== crossOriginIsolated) {
+			cancel();
+			location.href = to.url.href;
+		}
+	});
 
 	let { children }: LayoutProps = $props();
 

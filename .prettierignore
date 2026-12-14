@@ -13,3 +13,6 @@ bun.lockb
 
 # 번역본: prettier 가 *기울임* 을 _기울임_ 으로 바꾸면 한글 조사와 충돌함 (i18n:check 로 관리)
 /content/
+
+/static/assets
+/static/sw.js
