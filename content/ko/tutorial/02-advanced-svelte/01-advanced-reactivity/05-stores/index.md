@@ -1,5 +1,5 @@
 ---
-title: Stores
+title: 스토어(Stores)
 sourceHash: 042d1fa895a2
 status: draft
 ---

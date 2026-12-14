@@ -1,5 +1,5 @@
 ---
-title: Form actions
+title: 폼 액션(Form actions)
 tags: forms
 sourceHash: eb4c616a3a3c
 status: draft

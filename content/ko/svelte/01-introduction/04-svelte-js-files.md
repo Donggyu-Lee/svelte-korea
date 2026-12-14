@@ -1,5 +1,5 @@
 ---
-title: .svelte.js and .svelte.ts files
+title: .svelte.js와 .svelte.ts 파일
 sourceHash: 712163779c42
 status: draft
 ---

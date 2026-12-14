@@ -1,5 +1,5 @@
 ---
-title: Service workers
+title: 서비스 워커
 sourceHash: 77cf45120930
 status: draft
 ---

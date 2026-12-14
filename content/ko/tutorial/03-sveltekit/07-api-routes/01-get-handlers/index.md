@@ -1,5 +1,5 @@
 ---
-title: GET handlers
+title: GET 핸들러
 sourceHash: 3e709bd3d13e
 status: draft
 ---

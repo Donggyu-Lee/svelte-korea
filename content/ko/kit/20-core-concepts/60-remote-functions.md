@@ -1,5 +1,5 @@
 ---
-title: Remote functions
+title: 원격 함수(Remote functions)
 sourceHash: af120a347aed
 status: draft
 ---

@@ -1,5 +1,5 @@
 ---
-title: Observability
+title: 관측 가능성
 sourceHash: 27f4a2a26793
 status: draft
 ---

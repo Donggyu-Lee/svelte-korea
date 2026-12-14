@@ -1,5 +1,5 @@
 ---
-title: Exports
+title: 내보내기
 sourceHash: dddfc9879bc7
 status: draft
 ---

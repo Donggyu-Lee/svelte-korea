@@ -1,5 +1,5 @@
 ---
-title: 생명주기 hooks
+title: 생명주기 훅(hooks)
 sourceHash: 81f111d73be4
 status: draft
 ---
