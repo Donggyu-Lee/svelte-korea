@@ -1,5 +1,5 @@
 ---
-sourceHash: a641a1c2e896
+sourceHash: ad6c91081dc1
 status: draft
 ---
 
@@ -16,6 +16,12 @@ Svelte에는 [`$derived`](/docs/svelte/$derived)와 [`$effect`](/docs/svelte/$ef
 이 때문에 이펙트는 다른 이펙트 안에서만(또는 컴포넌트를 처음 마운트할 때 만들어지는 것과 같은 [이펙트 루트](/docs/svelte/$effect#$effect.root) 안에서만) 만들 수 있습니다. 그래야 Svelte가 이펙트를 언제 파괴해야 하는지 알 수 있습니다.
 
 파생 상태에 `await` 표현식이 들어 있으면 약간의 속임수가 쓰입니다. `$derived(await getPromise())`를 읽을 때까지 기다렸다가 `getPromise`를 호출하면 너무 늦기 때문에, 대신 이펙트를 사용해 미리 호출하고 값이 준비되면 Svelte에 알립니다. 이펙트를 사용하기 때문에 이 방식은 컴포넌트 초기화 중이나 [선언 태그](/docs/svelte/declaration-tags) 안에서만 쓸 수 있습니다.
+
+### bind_device_pixel_content_box_unsupported {#bind_device_pixel_content_box_unsupported}
+
+```
+`bind:devicePixelContentBoxSize` is not supported by this browser. Use `bind:contentBoxSize` if CSS pixel sizes are sufficient
+```
 
 ### bind_invalid_checkbox_value {#bind_invalid_checkbox_value}
 
@@ -46,7 +52,7 @@ Calling `%method%` on a component instance (of %component%) is no longer valid i
 ### component_api_invalid_new {#component_api_invalid_new}
 
 ```
-Attempted to instantiate %component% with `new %name%`, which is no longer valid in Svelte 5. If this component is not under your control, set the `compatibility.componentApi` compiler option to `4` to keep it working.
+Attempted to instantiate %component% with `new %name%`, which is no longer valid in Svelte 5. Use `mount` or `hydrate` (imported from `svelte`) instead.
 ```
 
 자세한 내용은 [마이그레이션 가이드](/docs/svelte/v5-migration-guide#Components-are-no-longer-classes)를 참고하세요.

@@ -1,6 +1,6 @@
 ---
 title: "<svelte:boundary>"
-sourceHash: ced5caa13097
+sourceHash: bd75079aae82
 status: draft
 ---
 
@@ -115,7 +115,6 @@ status: draft
 `transformError` 함수는 JSON으로 직렬화할 수 있는 객체를 반환해야 하며, 이 객체가 `failed` snippet을 렌더링하는 데 사용됩니다. 이 객체는 직렬화되어 브라우저에서 snippet을 하이드레이트하는 데 쓰입니다.
 
 ```js
-// @errors: 1005
 import { render } from 'svelte/server';
 import App from './App.svelte';
 
@@ -129,7 +128,7 @@ const { head, body } = await render(App, {
 		return {
 			message: 'An error occurred!'
 		};
-	};
+	}
 });
 ```
 

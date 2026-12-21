@@ -1,7 +1,7 @@
 ---
 title: $derived
 tags: rune-derived
-sourceHash: 885e5b5df42b
+sourceHash: 8af142ee7ad7
 status: draft
 ---
 
@@ -108,6 +108,20 @@ let selected = $derived(items[index]);
 ```
 
 ...`selected`의 속성을 바꾸거나 속성에 `bind:`하면 원본 `items` 배열에 영향을 줍니다. `items`가 깊은 반응형이 *아니라면* `selected`를 변경해도 아무 효과가 없을 것입니다.
+
+## `$derived.deep` {#$derived.deep}
+
+> [!NOTE] `$derived.deep`은 Svelte 5.63부터 사용할 수 있습니다.
+
+`$derived`와 마찬가지로 `$derived.deep`은 선언에서만 사용할 수 있습니다. 표현식을 평가할 때와 파생 값을 덮어쓸 때 모두, 배열과 단순 객체를 [깊은 반응형 프록시]($state#Deep-state)로 변환합니다.
+
+```js
+let user = $state('Ada');
+let draft = $derived.deep({ name: user });
+
+draft = { name: 'Grace' };
+draft.name = 'Grace Hopper'; // still reactive
+```
 
 ## 구조 분해 {#Destructuring}
 
