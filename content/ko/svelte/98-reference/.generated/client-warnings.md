@@ -1,5 +1,5 @@
 ---
-sourceHash: 339a37130e60
+sourceHash: 671a5c3937d3
 status: draft
 ---
 
@@ -300,7 +300,7 @@ Tried to unmount a component that was not mounted
 ### ownership_invalid_mutation {#ownership_invalid_mutation}
 
 ```
-Mutating unbound props (`%name%`, at %location%) is strongly discouraged. Consider using `bind:%prop%={...}` in %parent% (or using a callback) instead
+Mutating unbound props (`%prop%`, at %location%) is strongly discouraged. Consider using `bind:%prop%={...}` in %parent% (or using a callback) instead
 ```
 
 다음 코드를 봅시다.

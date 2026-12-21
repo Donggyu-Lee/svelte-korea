@@ -1,7 +1,7 @@
 ---
 title: "{#each ...}"
 tags: template-each
-sourceHash: d5bcf07e5240
+sourceHash: 99d366950364
 status: draft
 ---
 
@@ -99,7 +99,7 @@ each 블록에서는 구조 분해와 나머지(rest) 패턴을 자유롭게 사
 <div class="chess-board">
 	{#each { length: 8 }, rank}
 		{#each { length: 8 }, file}
-			<div class:black={(rank + file) % 2 === 1}></div>
+			<div class={{ black: (rank + file) % 2 === 1 }}></div>
 		{/each}
 	{/each}
 </div>

@@ -1,7 +1,7 @@
 ---
 title: $state
 tags: rune-state
-sourceHash: d65f2898c61b
+sourceHash: 8da39f6ac25d
 status: draft
 ---
 
@@ -125,6 +125,18 @@ class Todo {
 ### 내장 클래스 {#Built-in-classes}
 
 Svelte는 `Set`, `Map`, `Date`, `URL` 같은 내장 클래스의 반응형 구현을 제공합니다. [`svelte/reactivity`](svelte-reactivity)에서 가져와 사용할 수 있습니다.
+
+## `$state.deep` {#$state.deep}
+
+> [!NOTE] `$state.deep`은 Svelte 5.63부터 사용할 수 있습니다.
+
+선언에서 `$state.deep`은 `$state`와 완전히 똑같이 동작합니다. 표현식이 올 수 있는 곳이라면 어디서든 쓸 수도 있습니다. 예를 들어 함수에서 깊은 반응형 프록시를 반환할 수 있습니다:
+
+```js
+function createTodo() {
+	return $state.deep({ done: false, text: '' });
+}
+```
 
 ## `$state.raw` {#$state.raw}
 

@@ -1,11 +1,11 @@
 ---
 title: "use:"
-sourceHash: 2a4b7c82510f
+sourceHash: bd2ee6c889f1
 status: draft
 ---
 
 > [!NOTE]
-> Svelte 5.29 이상에서는 더 유연하고 조합하기 쉬운 [attachment](@attach)를 대신 사용하는 것을 고려하세요.
+> action은 Svelte 5.29부터 사용할 수 있는 [attachment](@attach)로 대체되어 더 이상 권장되지 않습니다(deprecated). 기존 action은 [`fromAction`](svelte-attachments#fromAction)으로 attachment로 변환할 수 있습니다.
 
 action은 요소가 마운트될 때 호출되는 함수입니다. `use:` 지시어로 추가하며, 보통 `$effect`를 사용해 요소가 언마운트될 때 상태를 초기화합니다.
 

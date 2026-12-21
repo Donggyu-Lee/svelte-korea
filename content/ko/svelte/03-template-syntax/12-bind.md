@@ -1,6 +1,5 @@
 ---
-title: "bind:"
-sourceHash: a44692d1e3a0
+sourceHash: 9c38b32bd420
 status: draft
 ---
 
@@ -398,6 +397,22 @@ DOM 노드에 대한 참조를 얻으려면 `bind:this`를 사용합니다. 값�
 
 <canvas bind:this={canvas}></canvas>
 ```
+
+[`$derived`]($derived) 표현식이 요소가 마운트되기 전에 참조를 읽는다면, 그 참조를 [`$state`]($state)로 선언하세요. 아래 예시에서 `context`는 처음에 `undefined`입니다. Svelte가 요소를 `canvas`에 할당하면 `context`가 업데이트되고 버튼이 활성화됩니다.
+
+<!-- codeblock:start {"title":"Using bind:this with $derived"} -->
+```svelte
+<!--- file: App.svelte --->
+<script>
+	/** @type {HTMLCanvasElement | undefined} */
+	let canvas = $state();
+	const context = $derived(canvas?.getContext('2d'));
+</script>
+
+<canvas bind:this={canvas}></canvas>
+<button disabled={!context} onclick={() => context?.fillRect(0, 0, 50, 50)}>Draw</button>
+```
+<!-- codeblock:end -->
 
 컴포넌트도 `bind:this`를 지원하므로, 컴포넌트 인스턴스를 프로그래밍 방식으로 다룰 수 있습니다.
 

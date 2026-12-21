@@ -1,9 +1,11 @@
 ---
 title: "{#await ...}"
 tags: template-await
-sourceHash: d0737f967edf
+sourceHash: 448205ad6aa4
 status: draft
 ---
+
+> [!NOTE] `experimental.async`를 활성화하면 `{#await ...}` 블록은 더 이상 사용되지 않습니다(deprecated). 대신 [`await` 표현식](await-expressions)을 사용하세요.
 
 ```svelte
 <!--- copy: false  --->

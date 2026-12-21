@@ -1,11 +1,11 @@
 ---
 title: class
 tags: template-class
-sourceHash: 6af56526f413
+sourceHash: a90ada1f2e8a
 status: draft
 ---
 
-요소에 클래스를 지정하는 방법은 두 가지입니다. `class` 어트리뷰트를 쓰는 방법과 `class:` 지시어를 쓰는 방법입니다.
+`class` 어트리뷰트로 요소에 클래스를 지정합니다.
 
 ## 어트리뷰트 {#Attributes}
 
@@ -20,7 +20,7 @@ status: draft
 
 ### 객체와 배열 {#Objects-and-arrays}
 
-Svelte 5.16부터 `class`에 객체나 배열을 쓸 수 있으며, 이 값은 [clsx](https://github.com/lukeed/clsx)를 사용해 문자열로 변환됩니다.
+Svelte 5.16부터 `class`에 객체나 배열을 쓸 수 있으며, 이 값은 [clsx](https://github.com/lukeed/clsx)와 비슷한 방식으로 문자열로 변환됩니다.
 
 값이 객체이면 truthy 키가 추가됩니다.
 
@@ -44,7 +44,14 @@ Svelte 5.16부터 `class`에 객체나 배열을 쓸 수 있으며, 이 값은 [
 
 배열 형태든 객체 형태든 하나의 조건으로 여러 클래스를 한꺼번에 지정할 수 있습니다. Tailwind 같은 도구를 쓸 때 특히 유용합니다.
 
-배열 안에는 배열과 객체를 넣을 수 있으며, clsx가 이를 평탄화합니다. 예를 들어 컴포넌트 내부의 클래스와 props로 받은 클래스를 합칠 때 편리합니다.
+clsx와 달리 Svelte에서는 배열 앞쪽에서 추가한 클래스를 `false`로 지정해 제거할 수 있습니다. `undefined`로 지정하면 아무 변화가 없습니다.
+
+```svelte
+<div class={['foo bar', { bar: false }]}>...</div> <!-- class="foo" -->
+<div class={['foo bar', { bar: undefined }]}>...</div> <!-- class="foo bar" -->
+```
+
+배열 안에는 배열과 객체를 넣을 수 있으며, Svelte가 이를 평탄화합니다. 예를 들어 컴포넌트 내부의 클래스와 props로 받은 클래스를 합칠 때 편리합니다.
 
 ```svelte
 <!--- file: Button.svelte --->
@@ -88,7 +95,7 @@ Svelte 5.19부터는 `ClassValue` 타입도 제공됩니다. 요소의 `class` �
 
 ## `class:` 지시어 {#The-class:-directive}
 
-Svelte 5.16 이전에는 `class:` 지시어가 요소에 조건부로 클래스를 지정하는 가장 편한 방법이었습니다.
+> [!LEGACY] `class:` 지시어는 더 이상 권장되지 않습니다. 대신 `class` 어트리뷰트에 [객체와 배열](#Attributes-Objects-and-arrays)을 사용하세요.
 
 ```svelte
 <!-- These are equivalent -->
@@ -101,5 +108,3 @@ Svelte 5.16 이전에는 `class:` 지시어가 요소에 조건부로 클래스�
 ```svelte
 <div class:cool class:lame={!cool}>...</div>
 ```
-
-> [!NOTE] 오래된 버전의 Svelte를 쓰는 경우가 아니라면 `class:`는 되도록 쓰지 마세요. 어트리뷰트 방식이 더 강력하고 조합하기 좋습니다.

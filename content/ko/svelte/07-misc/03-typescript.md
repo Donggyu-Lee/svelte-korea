@@ -1,6 +1,6 @@
 ---
 title: TypeScript
-sourceHash: 71f4337d0c9b
+sourceHash: ade53caffe59
 status: draft
 ---
 
@@ -229,18 +229,27 @@ function withProps<TComponent extends Component<any>>(
 withProps(MyComponent, { foo: 'bar' });
 ```
 
-변수가 컴포넌트의 생성자 타입이나 인스턴스 타입을 기대한다고 선언하려면 다음과 같이 합니다.
+Svelte 5 컴포넌트의 타입에는 `typeof MyComponent`를 사용하세요. [`bind:this`](bind#bind:this)를 통해 사용할 수 있는 export의 타입을 지정하려면 `ReturnType<typeof MyComponent>`를 사용하세요. props로 전달되는 동적 컴포넌트에도 적용됩니다.
 
 ```svelte
 <script lang="ts">
-	import MyComponent from './MyComponent.svelte';
+	import type { Component } from 'svelte';
 
-	let componentConstructor: typeof MyComponent = MyComponent;
-	let componentInstance: MyComponent;
+	interface Props {
+		DynamicComponent: Component<{ label: string }, { focus: () => void }>;
+	}
+
+	let { DynamicComponent }: Props = $props();
+	let componentInstance: ReturnType<typeof DynamicComponent> | null = $state(null);
 </script>
 
-<MyComponent bind:this={componentInstance} />
+<DynamicComponent label="Name" bind:this={componentInstance} />
+<button onclick={() => componentInstance?.focus()}>Focus input</button>
 ```
+
+이 예시는 바인딩을 `null`로 초기화합니다. Svelte는 컴포넌트가 마운트될 때 인스턴스를 할당하고, 언마운트되면 바인딩을 다시 `null`로 비웁니다.
+
+> [!LEGACY] Svelte 4에서는 import한 컴포넌트가 클래스였으므로, `MyComponent` 자체가 인스턴스 타입이었습니다.
 
 ## 내장 DOM 타입 확장 {#Enhancing-built-in-DOM-types}
 

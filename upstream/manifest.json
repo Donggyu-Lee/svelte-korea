@@ -3,20 +3,20 @@
 		"kit": {
 			"repo": "https://github.com/sveltejs/kit.git",
 			"branch": "main",
-			"commit": "7fc7ee18c372d10488760a63f760c02a056da574",
-			"committedAt": "2026-12-12T04:09:21+08:00"
+			"commit": "f9d091c463882f9df7fe654dcfeb2f533df8d6f1",
+			"committedAt": "2026-12-20T02:35:45+08:00"
 		},
 		"svelte": {
 			"repo": "https://github.com/sveltejs/svelte.git",
 			"branch": "main",
-			"commit": "1850784b291ccca1dd7b45c17c3fb433477e5ed8",
-			"committedAt": "2026-12-12T21:28:34-05:00"
+			"commit": "bd4f4bd3d451ededfea2fdbb43f9d4cb497b3645",
+			"committedAt": "2026-12-20T17:04:32-05:00"
 		},
 		"tutorial": {
 			"repo": "https://github.com/sveltejs/svelte.dev.git",
 			"branch": "main",
-			"commit": "072dee848c519643a065cd9dc4ce2baf9fd72347",
-			"committedAt": "2026-12-12T23:33:29+08:00"
+			"commit": "0c956d4bdb2157b8c2e4c6548b5d86b17ed3b922",
+			"committedAt": "2026-12-19T08:50:28-05:00"
 		}
 	},
 	"files": {
@@ -88,9 +88,6 @@
 		},
 		"kit/25-build-and-deploy/60-adapter-cloudflare.md": {
 			"hash": "e66f54306504"
-		},
-		"kit/25-build-and-deploy/70-adapter-cloudflare-workers.md": {
-			"hash": "98dc545524e9"
 		},
 		"kit/25-build-and-deploy/80-adapter-netlify.md": {
 			"hash": "5415ea1521c5"
@@ -300,10 +297,10 @@
 			"hash": "95ab07efbf06"
 		},
 		"svelte/02-runes/02-$state.md": {
-			"hash": "d65f2898c61b"
+			"hash": "8da39f6ac25d"
 		},
 		"svelte/02-runes/03-$derived.md": {
-			"hash": "885e5b5df42b"
+			"hash": "8af142ee7ad7"
 		},
 		"svelte/02-runes/04-$effect.md": {
 			"hash": "4fe85048250f"
@@ -330,13 +327,13 @@
 			"hash": "08f24f73beba"
 		},
 		"svelte/03-template-syntax/03-each.md": {
-			"hash": "d5bcf07e5240"
+			"hash": "99d366950364"
 		},
 		"svelte/03-template-syntax/04-key.md": {
 			"hash": "dc7de49f5e15"
 		},
 		"svelte/03-template-syntax/05-await.md": {
-			"hash": "d0737f967edf"
+			"hash": "448205ad6aa4"
 		},
 		"svelte/03-template-syntax/06-snippet.md": {
 			"hash": "28e30b290d38"
@@ -360,10 +357,10 @@
 			"hash": "242c1b225f2d"
 		},
 		"svelte/03-template-syntax/12-bind.md": {
-			"hash": "a44692d1e3a0"
+			"hash": "9c38b32bd420"
 		},
 		"svelte/03-template-syntax/13-use.md": {
-			"hash": "2a4b7c82510f"
+			"hash": "bd2ee6c889f1"
 		},
 		"svelte/03-template-syntax/14-transition.md": {
 			"hash": "e334eda033fc"
@@ -378,7 +375,7 @@
 			"hash": "66c0cc00212f"
 		},
 		"svelte/03-template-syntax/18-class.md": {
-			"hash": "6af56526f413"
+			"hash": "a90ada1f2e8a"
 		},
 		"svelte/03-template-syntax/19-await-expressions.md": {
 			"hash": "264e316bda7d"
@@ -402,7 +399,7 @@
 			"hash": "ec71a979d31c"
 		},
 		"svelte/05-special-elements/01-svelte-boundary.md": {
-			"hash": "ced5caa13097"
+			"hash": "bd75079aae82"
 		},
 		"svelte/05-special-elements/02-svelte-window.md": {
 			"hash": "e2ac83588798"
@@ -411,7 +408,7 @@
 			"hash": "d8e768d3839b"
 		},
 		"svelte/05-special-elements/04-svelte-body.md": {
-			"hash": "ad47475bf271"
+			"hash": "60bb5a2c291d"
 		},
 		"svelte/05-special-elements/05-svelte-head.md": {
 			"hash": "c21d7246e4eb"
@@ -432,7 +429,7 @@
 			"hash": "40f5e775d67a"
 		},
 		"svelte/06-runtime/03-lifecycle-hooks.md": {
-			"hash": "81f111d73be4"
+			"hash": "1d779c4f001f"
 		},
 		"svelte/06-runtime/04-imperative-component-api.md": {
 			"hash": "98da4fb1fb3b"
@@ -456,7 +453,7 @@
 			"hash": "f9955df93bb2"
 		},
 		"svelte/07-misc/03-typescript.md": {
-			"hash": "71f4337d0c9b"
+			"hash": "ade53caffe59"
 		},
 		"svelte/07-misc/04-custom-elements.md": {
 			"hash": "09acdeb210f3"
@@ -468,7 +465,7 @@
 			"hash": "0fb5add4e3ba"
 		},
 		"svelte/07-misc/07-v5-migration-guide.md": {
-			"hash": "2d8696715c82"
+			"hash": "0caf5e3cd015"
 		},
 		"svelte/07-misc/08-custom-renderers.md": {
 			"hash": "07c7dbf00c77"
@@ -480,16 +477,16 @@
 			"hash": "ae1298b73b2f"
 		},
 		"svelte/98-reference/.generated/client-errors.md": {
-			"hash": "a641a1c2e896"
+			"hash": "ad6c91081dc1"
 		},
 		"svelte/98-reference/.generated/client-warnings.md": {
-			"hash": "339a37130e60"
+			"hash": "671a5c3937d3"
 		},
 		"svelte/98-reference/.generated/compile-errors.md": {
-			"hash": "d3edbbbfa7bb"
+			"hash": "befcfe468e2b"
 		},
 		"svelte/98-reference/.generated/compile-warnings.md": {
-			"hash": "88665bc220bd"
+			"hash": "b8791b72a451"
 		},
 		"svelte/98-reference/.generated/server-errors.md": {
 			"hash": "b2e94bcaaeaf"
@@ -564,7 +561,7 @@
 			"hash": "69a4a37281b6"
 		},
 		"svelte/99-legacy/00-legacy-overview.md": {
-			"hash": "edec2550e618"
+			"hash": "7f4b77b08288"
 		},
 		"svelte/99-legacy/01-legacy-let.md": {
 			"hash": "291e35c9ad15"

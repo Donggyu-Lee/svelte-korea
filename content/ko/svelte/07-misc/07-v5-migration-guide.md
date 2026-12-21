@@ -1,6 +1,6 @@
 ---
 title: Svelte 5 마이그레이션 가이드
-sourceHash: 2d8696715c82
+sourceHash: 0caf5e3cd015
 status: draft
 ---
 
@@ -271,6 +271,18 @@ Svelte 4에서는 핸들러에 이벤트 수식어를 붙일 수 있었습니다
 <button onclick={once(preventDefault(handler))}>...</button>
 ```
 
+`self`는 `event.target`과 `event.currentTarget`을 비교합니다. 다음 핸들러는 버튼 자체에서 발생한 클릭만 기록합니다.
+
+```svelte
+<button onclick={(event) => {
+	if (event.target === event.currentTarget) {
+		console.log('clicked the button');
+	}
+}}>
+	Click <span>this</span> button
+</button>
+```
+
 `capture`, `passive`, `nonpassive` 세 수식어는 래퍼 함수로 표현할 수 없습니다. 이벤트 핸들러가 실행될 때가 아니라 바인딩될 때 적용해야 하기 때문입니다.
 
 `capture`는 이벤트 이름에 수식어를 붙입니다.
@@ -279,7 +291,20 @@ Svelte 4에서는 핸들러에 이벤트 수식어를 붙일 수 있었습니다
 <button onclickcapture={...}>...</button>
 ```
 
-한편 이벤트 핸들러의 [`passive`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#using_passive_listeners) 옵션을 바꾸는 일은 가볍게 할 일이 아닙니다. 그럴 만한 사용 사례가 있다면(아마 없을 것입니다!) action을 사용해 직접 이벤트 핸들러를 적용해야 합니다.
+한편 이벤트 핸들러의 [`passive`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#using_passive_listeners) 옵션을 바꾸는 일은 가볍게 할 일이 아닙니다. 그럴 만한 사용 사례가 있다면(아마 없을 것입니다!) attachment를 사용해 직접 이벤트 핸들러를 적용해야 하며, 이때 [`on`](svelte-events#on)을 사용합니다(attachment가 제거될 때 Svelte가 리스너를 제거할 수 있도록 `on`이 반환하는 정리 함수를 반환하세요).
+
+```svelte
+<script>
+	import { on } from 'svelte/events';
+
+	/** @param {HTMLElement} node */
+	function listenForWheel(node) {
+		return on(node, 'wheel', (event) => console.log(event.deltaY), { passive: true });
+	}
+</script>
+
+<div {@attach listenForWheel}>Scroll here</div>
+```
 
 ### 여러 이벤트 핸들러 {#Multiple-event-handlers}
 
@@ -584,7 +609,7 @@ import App from './App.svelte'
 export default app;
 ```
 
-이 컴포넌트를 직접 제어할 수 없다면 `compatibility.componentApi` 컴파일러 옵션으로 하위 호환성을 자동 적용할 수 있습니다. 그러면 `new Component(...)`를 쓰는 코드가 수정 없이 계속 동작합니다(컴포넌트마다 약간의 오버헤드가 추가됩니다). 이 옵션은 `bind:this`로 얻는 모든 컴포넌트 인스턴스에 `$set`과 `$on` 메서드도 추가합니다.
+아직 `new Component(...)`를 쓰는 라이브러리에 의존한다면 업데이트된 버전이 있는지 확인하세요. 임시방편으로 deprecated된 `compatibility.componentApi` 컴파일러 옵션을 `4`로 설정하면 해당 코드를 수정 없이 계속 동작시킬 수 있습니다. 이 옵션은 컴포넌트마다 약간의 오버헤드를 추가하며, `bind:this`로 얻는 컴포넌트 인스턴스에 `$set`과 `$on` 메서드도 추가합니다.
 
 ```js
 /// svelte.config.js
@@ -864,6 +889,12 @@ Svelte 4에서는 서버 사이드 렌더링할 때 브라우저가 고쳐 주�
 Svelte 5는 HTML 구조에 더 엄격해서, 브라우저가 DOM을 고쳐 줄 상황에서는 컴파일러 에러를 냅니다.
 
 ## 그 밖의 호환성을 깨는 변경 {#Other-breaking-changes}
+
+### 해체 중의 레거시 컴포넌트 바인딩 {#Legacy-component-bindings-during-teardown}
+
+레거시 모드에서 부모가 `bind:`로 자식의 `export const`를 읽을 때, 부모의 `onDestroy` 콜백이 실행되기 전에 바인딩이 지워질 수 있습니다. [이 예제](/playground/e7886cdc76d14523bec2b84ea5ace46f?version=5.60.2)에서 콜백은 Svelte 5에서는 `null`을, Svelte 4에서는 export된 값을 읽습니다.
+
+정리 작업에 그 값이 필요하다면 자식이 마운트되어 있는 동안 값을 저장해 두세요. 부모와 함께 마운트되는 자식이라면 [`onMount`](/docs/svelte/lifecycle-hooks#onMount)에서 값을 캡처하고, 정리 함수는 `onMount`에서 반환하세요.
 
 ### `@const` 할당 검증이 더 엄격해졌습니다 {#Stricter-const-assignment-validation}
 

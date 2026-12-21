@@ -1,5 +1,5 @@
 ---
-sourceHash: 88665bc220bd
+sourceHash: b8791b72a451
 status: draft
 ---
 
@@ -62,6 +62,25 @@ Avoid using autofocus
 ```svelte
 <!-- A11y: Avoid using autofocus -->
 <input autofocus />
+```
+
+### a11y_autoplay {#a11y_autoplay}
+
+```
+`<%name%>` elements should not autoplay unless muted
+```
+
+자동 재생되는 미디어는 사용자를 혼란스럽게 하고 스크린 리더 등 보조 기술을 방해할 수 있습니다. 사용자가 직접 재생을 시작할 수 있어야 합니다. 자동 재생이 꼭 필요하다면 `muted` 어트리뷰트로 미디어를 음소거하세요.
+
+<!-- prettier-ignore -->
+```svelte
+<audio autoplay muted></audio>
+
+<!-- A11y: `<audio>` elements should not autoplay unless muted -->
+<audio autoplay></audio>
+
+<!-- A11y: `<video>` elements should not autoplay unless muted -->
+<video autoplay></video>
 ```
 
 ### a11y_click_events_have_key_events {#a11y_click_events_have_key_events}
@@ -560,6 +579,23 @@ ARIA 역할이 있는 요소는 유효하며 추상적이지 않은 ARIA 역할�
 <div role="toooltip"></div>
 ```
 
+### action_deprecated {#action_deprecated}
+
+```
+Actions (`use:`) are deprecated. Use attachments (`{@attach ...}`) instead
+```
+
+[attachment](@attach)는 action보다 유연하고 조합하기 쉽습니다. 기존 action을 사용 중이라면 `svelte/attachments`의 [`fromAction`](svelte-attachments#fromAction)으로 attachment로 변환할 수 있습니다.
+
+```svelte
+<script>
+	+++import { fromAction } from 'svelte/attachments';+++
+</script>
+
+<div ---use:foo--- +++{@attach fromAction(foo)}+++></div>
+<div ---use:bar={value}--- +++{@attach fromAction(bar, () => value)}+++></div>
+```
+
 ### attribute_avoid_is {#attribute_avoid_is}
 
 ```
@@ -590,6 +626,16 @@ Attributes should not contain ':' characters to prevent ambiguity with Svelte di
 Quoted attributes on components and custom elements will be stringified in a future version of Svelte. If this isn't what you want, remove the quotes
 ```
 
+### await_block_deprecated {#await_block_deprecated}
+
+```
+`{#await ...}` blocks are deprecated when `experimental.async` is enabled. Use `await` expressions instead
+```
+
+`experimental.async`를 활성화하면 마크업에서 [`await` 표현식](await-expressions)을 직접 사용할 수 있습니다. 로딩 상태를 보여 주거나 에러를 처리하려면, 콘텐츠를 [`<svelte:boundary>`](svelte-boundary)로 감싸고 `pending` 또는 `failed` snippet을 사용하세요.
+
+`{#await ...}` 블록의 pending 분기와 달리, `pending` snippet은 경계가 처음 만들어질 때만 표시됩니다. 이후 업데이트에는 [`$effect.pending()`]($effect#$effect.pending)을 사용하세요.
+
 ### bidirectional_control_characters {#bidirectional_control_characters}
 
 ```
@@ -610,11 +656,37 @@ The rest operator (...) will create a new object and binding '%name%' with the o
 Empty block
 ```
 
+### class_directive_deprecated {#class_directive_deprecated}
+
+```
+`class:` directives are deprecated. Use a `class` attribute with an object or array instead
+```
+
+Svelte 5.16부터 [`class` 어트리뷰트](class#Attributes-Objects-and-arrays)가 객체와 배열을 받습니다. 하나 이상의 클래스를 토글하려면 객체를 사용하세요.
+
+```svelte
+<div ---class:active class:disabled={!enabled}--- +++class={{ active, disabled: !enabled }}+++>...</div>
+```
+
+요소에 이미 `class` 어트리뷰트가 있다면, 배열을 사용해 조건부 클래스와 함께 쓰세요.
+
+```svelte
+<div ---class="card" class:selected--- +++class={['card', { selected }]}+++>...</div>
+```
+
 ### component_name_lowercase {#component_name_lowercase}
 
 ```
 `<%name%>` will be treated as an HTML element unless it begins with a capital letter
 ```
+
+### const_tag_deprecated {#const_tag_deprecated}
+
+```
+`{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+```
+
+자세한 내용은 [선언 태그](declaration-tags)를 참고하세요.
 
 ### css_unused_selector {#css_unused_selector}
 
@@ -641,6 +713,14 @@ Svelte는 템플릿과 `<style>` 태그를 모두 순회하면서 템플릿에�
 ```
 Using a rest element or a non-destructured declaration with `$props()` means that Svelte can't infer what properties to expose when creating a custom element. Consider destructuring all the props or explicitly specifying the `customElement.props` option.
 ```
+
+### debug_tag_deprecated {#debug_tag_deprecated}
+
+```
+`{@debug ...}` is deprecated. Use `{$inspect(...)}` in runes mode instead
+```
+
+[템플릿에서 값 검사하기]($inspect#In-templates)를 참고하세요.
 
 ### element_implicitly_closed {#element_implicitly_closed}
 
@@ -696,8 +776,30 @@ npx sv migrate self-closing-tags
 ### event_directive_deprecated {#event_directive_deprecated}
 
 ```
-Using `on:%name%` to listen to the %name% event is deprecated. Use the event attribute `on%name%` instead
+Using `on:%name%` to listen to component events is deprecated. Use a callback prop instead
 ```
+
+```
+Using `on:%name%` to listen to the %name% event is deprecated. Use the event attribute `%attribute%` instead
+```
+
+```
+Using `on:%name%` to listen to the %name% event is deprecated. Use `on` from `svelte/events` with `%options%` instead
+```
+
+```
+Using `on:%name%` to forward events is deprecated. Accept and forward a callback prop such as `%callback%` instead
+```
+
+```
+Using `on:%name%` to forward events is deprecated. Pass a callback prop to `on` from `svelte/events` with `%forward_options%` instead
+```
+
+[이벤트를 전달](v5-migration-guide#Event-changes-Bubbling-events)하려면 콜백 prop을 받아 그대로 넘기세요. 예를 들어 `<button on:click>` 대신 `<button {onclick}>`을 씁니다.
+
+`|preventDefault`를 대체할 때는 핸들러 안에서 `event.preventDefault()`를 호출하세요. `ontouchstart`와 `ontouchmove` 어트리뷰트는 패시브 리스너를 사용하므로, 이 이벤트를 취소해야 한다면 `svelte/events`의 `on`을 `{ passive: false }`와 함께 사용하세요.
+
+[컴포넌트 이벤트](v5-migration-guide#Event-changes-Component-events)의 경우, 자식 컴포넌트가 이벤트를 디스패치하는 대신 콜백 prop을 받도록 고쳐야 할 수도 있습니다. 컴포넌트가 라이브러리에서 온 것이라면, 콜백 prop을 제공하는 새 버전이 있는지 확인하세요.
 
 자세한 내용은 [마이그레이션 가이드](v5-migration-guide#Event-changes)를 참고하세요.
 
@@ -720,6 +822,33 @@ Svelte 5 components are no longer classes. Instantiate them using `mount` or `hy
 ```
 
 자세한 내용은 [마이그레이션 가이드](v5-migration-guide#Components-are-no-longer-classes)를 참고하세요.
+
+### legacy_mode_deprecated {#legacy_mode_deprecated}
+
+```
+Legacy mode is deprecated. %suggestion%
+```
+
+이 컴포넌트를 [룬 모드](what-are-runes)로 마이그레이션하세요. 컴파일러는 컴포넌트마다 레거시 구문을 한 곳만 보고하므로, 여러 가지를 함께 고쳐야 할 수 있습니다.
+
+- `export let`, `$$props`, `$$restProps`를 [`$props()`]($props)로 바꿉니다.
+- 반응형 `$:` 문은 계산된 값에는 [`$derived(...)`]($derived)로, 부수 효과에는 [`$effect(...)`]($effect)로 바꿉니다.
+- 일반 변수에 대한 할당에 의존하지 말고 [`$state(...)`]($state)로 반응형 상태를 선언합니다.
+- `<svelte:options>`의 명시적인 `runes={false}` 설정이나 컴파일러 옵션의 `runes: false`를 제거합니다.
+
+자세한 내용은 [마이그레이션 가이드](v5-migration-guide)를 참고하세요. 대부분의 변경은 [마이그레이션 스크립트](v5-migration-guide#Migration-script)로 자동화할 수 있습니다.
+
+```bash
+npx sv migrate svelte-5
+```
+
+### let_directive_deprecated {#let_directive_deprecated}
+
+```
+`let:` directives are deprecated. Use snippet parameters instead
+```
+
+자세한 내용은 [마이그레이션 가이드](v5-migration-guide#Snippets-instead-of-slots-Passing-data-back-up)를 참고하세요.
 
 ### node_invalid_placement_ssr {#node_invalid_placement_ssr}
 
@@ -770,6 +899,16 @@ HTML은 특정 요소가 나타날 수 있는 위치를 제한합니다. 이를 
 ```
 The `accessors` option has been deprecated. It will have no effect in runes mode
 ```
+
+### options_deprecated_component_api {#options_deprecated_component_api}
+
+```
+The `compatibility.componentApi` option has been deprecated. Remove it once you have migrated to `mount`, `hydrate` or `render`
+```
+
+`compatibility.componentApi`를 `5`로 설정했다면 다른 것은 바꾸지 않고 이 설정을 제거해도 됩니다. 이것이 기본값입니다.
+
+`4`로 설정했다면, 먼저 [컴포넌트를 인스턴스화하는 코드를 마이그레이션](v5-migration-guide#Components-are-no-longer-classes)해 클라이언트에서는 `mount` 또는 `hydrate`를, 서버에서는 `render`를 사용하세요. 클래스 기반 API를 아직 쓰는 의존성도 업데이트하세요.
 
 ### options_deprecated_immutable {#options_deprecated_immutable}
 
@@ -849,6 +988,14 @@ Reassignments of module-level declarations will not cause reactive statements to
 Unrecognised attribute — should be one of `generics`, `lang` or `module`. If this exists for a preprocessor, ensure that the preprocessor removes it
 ```
 
+### slot_attribute_deprecated {#slot_attribute_deprecated}
+
+```
+Using the `slot` attribute to pass content to a component is deprecated. Use a `{#snippet ...}` block instead
+```
+
+자세한 내용은 [마이그레이션 가이드](v5-migration-guide#Snippets-instead-of-slots)를 참고하세요. 커스텀 요소의 네이티브 slot에는 해당하지 않습니다.
+
 ### slot_element_deprecated {#slot_element_deprecated}
 
 ```
@@ -856,6 +1003,14 @@ Using `<slot>` to render parent content is deprecated. Use `{@render ...}` tags 
 ```
 
 자세한 내용은 [마이그레이션 가이드](v5-migration-guide#Snippets-instead-of-slots)를 참고하세요.
+
+### slots_deprecated {#slots_deprecated}
+
+```
+`$$slots` is deprecated. Check whether the corresponding snippet prop was provided instead
+```
+
+기본 slot은 `children` prop에 해당합니다. 자세한 내용은 [마이그레이션 가이드](v5-migration-guide#Snippets-instead-of-slots)를 참고하세요.
 
 ### state_referenced_locally {#state_referenced_locally}
 
@@ -949,27 +1104,27 @@ It looks like you're using the `$%name%` rune, but there is a local binding call
 ### svelte_component_deprecated {#svelte_component_deprecated}
 
 ```
-`<svelte:component>` is deprecated in runes mode — components are dynamic by default
+`<svelte:component>` is deprecated — components are dynamic by default in runes mode
 ```
 
 이전 버전의 Svelte에서는 컴포넌트가 렌더링될 때 컴포넌트 생성자가 고정되었습니다. 즉 `X`가 바뀔 때 `<X>`가 다시 렌더링되게 하려면 `<svelte:component this={X}>`를 사용하거나 컴포넌트를 `{#key X}...{/key}` 블록 안에 넣어야 했습니다.
 
-Svelte 5에서는 더 이상 그렇지 않습니다. `X`가 바뀌면 `<X>`가 다시 렌더링됩니다.
+룬 모드에서는 더 이상 그렇지 않습니다. `X`가 바뀌면 `<X>`가 다시 렌더링됩니다. 이 동작에 의존한다면 `<svelte:component>`를 제거하기 전에 컴포넌트를 룬 모드로 마이그레이션하세요.
 
 경우에 따라 `<object.property>` 구문으로 대체할 수 있습니다. Svelte 5에서는 속성에 접근하는 소문자 변수도 컴포넌트로 인식합니다.
 
-복잡한 컴포넌트 결정 로직에는 대문자로 시작하는 중간 변수가 필요할 수 있습니다. 예를 들어 `@const`를 쓸 수 있는 곳에서는 다음과 같이 합니다.
+더 복잡한 표현식에는 [선언 태그](declaration-tags)를 사용해 파생 값을 만드세요.
 
 <!-- prettier-ignore -->
 ```svelte
 {#each items as item}
 	---<svelte:component this={item.condition ? Y : Z} />---
-	+++{@const Component = item.condition ? Y : Z}+++
+	+++{const Component = $derived(item.condition ? Y : Z)}+++
 	+++<Component />+++
 {/each}
 ```
 
-다른 컨텍스트에서는 파생 값을 사용할 수 있습니다.
+`<script>`에서 파생 값을 선언할 수도 있습니다.
 
 <!-- prettier-ignore -->
 ```svelte
@@ -988,6 +1143,14 @@ Svelte 5에서는 더 이상 그렇지 않습니다. `X`가 바뀌면 `<X>`가 �
 ```
 `this` should be an `{expression}`. Using a string attribute value will cause an error in future versions of Svelte
 ```
+
+### svelte_fragment_deprecated {#svelte_fragment_deprecated}
+
+```
+`<svelte:fragment>` is deprecated. Use a `{#snippet ...}` block instead
+```
+
+자세한 내용은 [마이그레이션 가이드](v5-migration-guide#Snippets-instead-of-slots)를 참고하세요.
 
 ### svelte_self_deprecated {#svelte_self_deprecated}
 
